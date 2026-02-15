@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genetics Fundamentals — Intermediate Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300;7..72,500;7..72,700&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f0e8;
+      --bg2: #e6e5db;
+      --card: #fafaf6;
+      --text: #1e1e1a;
+      --text-soft: #5e5c52;
+      --teal: #1a6b5a;
+      --teal-light: #e4f2ee;
+      --teal-dark: #0f4d3f;
+      --rust: #a8522b;
+      --rust-light: #fdf0e8;
+      --gold: #9e7c1a;
+      --gold-light: #faf5e2;
+      --slate: #3c5068;
+      --slate-light: #e8edf3;
+      --border: #d4d3c8;
+      --shadow: 0 1px 3px rgba(30,30,26,0.05), 0 6px 18px rgba(30,30,26,0.04);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+
+    .hero{background:linear-gradient(145deg,#0f4d3f 0%,#1a6b5a 50%,#2a8b72 100%);color:white;padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 40px,rgba(255,255,255,0.02) 40px,rgba(255,255,255,0.02) 80px)}
+    .hero h1{font-family:'Literata',serif;font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:700;letter-spacing:-0.02em;position:relative}
+    .hero .sub{font-size:1rem;opacity:0.8;max-width:560px;margin:0.4rem auto 0;position:relative}
+    .hero .level-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;background:rgba(255,255,255,0.15);padding:0.25rem 0.75rem;border-radius:20px;margin-bottom:0.75rem;position:relative}
+
+    .container{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}
+
+    .toc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:2.5rem;box-shadow:var(--shadow)}
+    .toc h2{font-family:'Literata',serif;font-size:0.85rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem}
+    .toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.25rem 1.5rem}
+    .toc a{color:var(--text);text-decoration:none;font-size:0.9rem;padding:0.2rem 0;display:block;transition:color 0.15s}
+    .toc a:hover{color:var(--teal)}
+    .toc a .n{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--teal);margin-right:0.4rem}
+
+    .section{margin-bottom:3rem}
+    .stag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:0.3rem}
+    .stitle{font-family:'Literata',serif;font-size:1.55rem;font-weight:700;color:var(--text);margin-bottom:0.35rem;letter-spacing:-0.01em}
+    .ssub{font-size:0.93rem;color:var(--text-soft);margin-bottom:1.25rem;max-width:680px}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.4rem 1.6rem;box-shadow:var(--shadow);margin-bottom:1rem}
+    .card h3{font-family:'Literata',serif;font-size:1.1rem;font-weight:700;color:var(--teal-dark);margin-bottom:0.5rem}
+    .card p{font-size:0.94rem;line-height:1.75;margin-bottom:0.55rem}
+    .card p:last-child{margin-bottom:0}
+
+    .ex{background:var(--rust-light);border-left:3px solid var(--rust);border-radius:0 6px 6px 0;padding:0.7rem 1rem;margin:0.7rem 0;font-size:0.91rem;line-height:1.7}
+    .ex .tag{font-weight:600;color:var(--rust);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.15rem}
+
+    .kp{background:var(--teal-light);border-left:3px solid var(--teal);border-radius:0 6px 6px 0;padding:0.7rem 1rem;margin:0.7rem 0;font-size:0.91rem;line-height:1.7}
+    .kp .tag{font-weight:600;color:var(--teal-dark);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.15rem}
+
+    .warn{background:var(--gold-light);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:0.7rem 1rem;margin:0.7rem 0;font-size:0.91rem;line-height:1.7}
+    .warn .tag{font-weight:600;color:var(--gold);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.15rem}
+
+    .fi{font-family:'JetBrains Mono',monospace;background:var(--slate-light);padding:0.1rem 0.4rem;border-radius:3px;font-size:0.86rem;color:var(--slate);white-space:nowrap}
+
+    .tbl{width:100%;border-collapse:collapse;font-size:0.91rem;margin:0.7rem 0}
+    .tbl th{text-align:left;padding:0.45rem 0.7rem;background:var(--bg2);font-weight:600;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-soft);border-bottom:2px solid var(--border)}
+    .tbl td{padding:0.4rem 0.7rem;border-bottom:1px solid var(--bg2)}
+    .tbl tr:last-child td{border-bottom:none}
+
+    dl.vocab{display:grid;grid-template-columns:140px 1fr;gap:0.05rem 0.9rem;font-size:0.92rem;margin:0.5rem 0}
+    dl.vocab dt{font-weight:600;color:var(--teal-dark);padding:0.25rem 0}
+    dl.vocab dd{padding:0.25rem 0;border-bottom:1px solid var(--bg2)}
+
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media(max-width:680px){.g2{grid-template-columns:1fr} dl.vocab{grid-template-columns:120px 1fr} .toc-grid{grid-template-columns:1fr} .fc-grid{grid-template-columns:1fr!important}}
+
+    /* Quiz */
+    .qq{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.4rem;box-shadow:var(--shadow);margin-bottom:1rem}
+    .qq .qn{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.2rem}
+    .qq .qt{font-family:'Literata',serif;font-size:1rem;font-weight:500;margin-bottom:0.65rem}
+    .qo{list-style:none}
+    .qo li{margin-bottom:0.25rem}
+    .qo label{display:flex;align-items:flex-start;gap:0.5rem;padding:0.4rem 0.6rem;border-radius:6px;cursor:pointer;font-size:0.92rem;border:1px solid transparent;transition:background 0.15s}
+    .qo label:hover{background:var(--bg2)}
+    .qo input[type="radio"]{margin-top:0.22rem;accent-color:var(--teal);flex-shrink:0}
+    .qo label.ok{background:var(--teal-light);border-color:var(--teal)}
+    .qo label.no{background:var(--rust-light);border-color:var(--rust)}
+    .qo label.sr{background:var(--teal-light);border-color:var(--teal)}
+    .qfb{margin-top:0.45rem;padding:0.45rem 0.65rem;border-radius:5px;font-size:0.87rem;line-height:1.6;display:none}
+    .qfb.show{display:block}
+    .qfb.y{background:var(--teal-light);color:var(--teal-dark);border-left:3px solid var(--teal)}
+    .qfb.n{background:var(--rust-light);color:#7a3018;border-left:3px solid var(--rust)}
+    .btn{font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:600;padding:0.5rem 1.3rem;border-radius:6px;border:none;cursor:pointer;transition:all 0.15s}
+    .bp{background:var(--teal);color:white}.bp:hover{background:var(--teal-dark)}
+    .bs{background:var(--card);color:var(--text);border:1px solid var(--border)}.bs:hover{background:var(--bg2)}
+    .qc{display:flex;gap:0.75rem;margin-top:1.2rem;flex-wrap:wrap}
+    .qsc{background:var(--teal-light);border:1px solid var(--teal);border-radius:10px;padding:1rem 1.5rem;margin-top:1rem;display:none;text-align:center}
+    .qsc .big{font-family:'Literata',serif;font-size:2.4rem;font-weight:700;color:var(--teal-dark)}
+    .qsc .sm{font-size:0.88rem;color:var(--text-soft)}
+
+    /* Flashcards */
+    .fcf{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem}
+    .fcb{font-family:'Outfit',sans-serif;font-size:0.8rem;padding:0.28rem 0.75rem;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text-soft);cursor:pointer;transition:all 0.15s}
+    .fcb:hover{border-color:var(--teal);color:var(--teal)}
+    .fcb.active{background:var(--teal);color:white;border-color:var(--teal)}
+    .fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+    .fc{perspective:700px;height:210px;cursor:pointer}
+    .fci{position:relative;width:100%;height:100%;transition:transform 0.45s ease;transform-style:preserve-3d}
+    .fc.fl .fci{transform:rotateY(180deg)}
+    .fcfr,.fcbk{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;border:1px solid var(--border);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem;text-align:center}
+    .fcfr{background:var(--card)}
+    .fcfr .t{font-family:'JetBrains Mono',monospace;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--teal);margin-bottom:0.5rem}
+    .fcfr .q{font-family:'Literata',serif;font-size:1.02rem;font-weight:500;line-height:1.5}
+    .fcfr .h{font-size:0.72rem;color:var(--text-soft);margin-top:auto;padding-top:0.3rem}
+    .fcbk{background:var(--teal-dark);color:white;transform:rotateY(180deg)}
+    .fcbk .t{font-family:'JetBrains Mono',monospace;font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.6;margin-bottom:0.5rem}
+    .fcbk .a{font-size:0.92rem;line-height:1.65}
+
+    .footer{text-align:center;padding:2rem 1rem;color:var(--text-soft);font-size:0.8rem;border-top:1px solid var(--border);margin-top:2rem}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="level-badge">Intermediate Level</div>
+  <h1>Genetics Fundamentals</h1>
+  <p class="sub">Core principles explained clearly, with enough depth to prepare you for exams. Plain language first, then the details.</p>
+</div>
+
+<div class="container">
+
+  <div class="toc">
+    <h2>Contents</h2>
+    <div class="toc-grid">
+      <a href="#s1"><span class="n">01</span>Mendelian Genetics</a>
+      <a href="#s2"><span class="n">02</span>Extensions of Mendelism</a>
+      <a href="#s3"><span class="n">03</span>Chromosomes &amp; Linkage</a>
+      <a href="#s4"><span class="n">04</span>DNA Structure &amp; Replication</a>
+      <a href="#s5"><span class="n">05</span>Transcription &amp; Translation</a>
+      <a href="#s6"><span class="n">06</span>Gene Regulation</a>
+      <a href="#s7"><span class="n">07</span>Mutation &amp; DNA Repair</a>
+      <a href="#s8"><span class="n">08</span>Chromosome Variation</a>
+      <a href="#s9"><span class="n">09</span>Biotechnology Toolkit</a>
+      <a href="#s10"><span class="n">10</span>Population Genetics</a>
+      <a href="#s11"><span class="n">11</span>Key Numbers</a>
+      <a href="#quiz"><span class="n">12</span>Self-Test Quiz</a>
+      <a href="#fc"><span class="n">13</span>Flashcards</a>
+    </div>
+  </div>
+
+  <!-- =========== S1: MENDELIAN =========== -->
+  <div class="section" id="s1">
+    <div class="stag">Section 01</div>
+    <div class="stitle">Mendelian Genetics</div>
+    <p class="ssub">The foundation: how alleles segregate, how traits are inherited, and how to predict offspring ratios.</p>
+
+    <div class="card">
+      <h3>Core Vocabulary</h3>
+      <p>Before you can solve any genetics problem, you need these terms down cold:</p>
+      <dl class="vocab">
+        <dt>Gene</dt><dd>A segment of DNA encoding a functional product (usually a protein)</dd>
+        <dt>Allele</dt><dd>An alternative version of a gene at a given locus (e.g., B vs. b)</dd>
+        <dt>Locus</dt><dd>The physical position of a gene on a chromosome</dd>
+        <dt>Homozygous</dt><dd>Two identical alleles: BB or bb</dd>
+        <dt>Heterozygous</dt><dd>Two different alleles: Bb</dd>
+        <dt>Genotype</dt><dd>The allele combination an organism carries (Bb)</dd>
+        <dt>Phenotype</dt><dd>The observable trait that results (brown eyes)</dd>
+        <dt>Dominant</dt><dd>Expressed in the heterozygote (one copy is enough)</dd>
+        <dt>Recessive</dt><dd>Expressed only when homozygous (needs two copies)</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h3>Mendel's Two Laws</h3>
+      <p><strong>Law of Segregation:</strong> During gamete formation, the two alleles for each gene separate so each gamete carries only one. This corresponds to homologous chromosomes pulling apart during anaphase I of meiosis.</p>
+      <p><strong>Law of Independent Assortment:</strong> Genes on different chromosomes sort independently into gametes. This corresponds to the random orientation of homologous pairs at the metaphase plate in meiosis I.</p>
+      <div class="warn">
+        <div class="tag">Common Mistake</div>
+        Independent assortment only applies to genes on <em>different</em> chromosomes. Genes on the same chromosome are linked and violate this law (see Section 3).
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Monohybrid Cross</h3>
+        <p><span class="fi">Aa × Aa</span></p>
+        <table class="tbl"><tr><th></th><th>A</th><th>a</th></tr><tr><td><strong>A</strong></td><td>AA</td><td>Aa</td></tr><tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr></table>
+        <p>Genotypic ratio: <span class="fi">1 AA : 2 Aa : 1 aa</span></p>
+        <p>Phenotypic ratio: <span class="fi">3 dominant : 1 recessive</span></p>
+      </div>
+      <div class="card">
+        <h3>Dihybrid Cross</h3>
+        <p><span class="fi">AaBb × AaBb</span> using a 4×4 Punnett square (16 boxes)</p>
+        <p>Phenotypic ratio: <span class="fi">9:3:3:1</span></p>
+        <p style="font-size:0.88rem;color:var(--text-soft)">9 A_B_ : 3 A_bb : 3 aaB_ : 1 aabb</p>
+        <p>This ratio is the hallmark of independent assortment.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Testcross &amp; Probability</h3>
+      <p>A <strong>testcross</strong> crosses a dominant-phenotype individual with a homozygous recessive (aa). If any recessive offspring appear, the parent must be heterozygous.</p>
+      <p><strong>Multiplication rule</strong> (AND): probability of two independent events = product of their individual probabilities.</p>
+      <p><strong>Addition rule</strong> (OR): probability of either event = sum of their probabilities (for mutually exclusive events).</p>
+      <div class="ex">
+        <div class="tag">Example</div>
+        From Aa × Aa, what is P(Aa offspring)? P(A from dad AND a from mom) + P(a from dad AND A from mom) = (1/2)(1/2) + (1/2)(1/2) = <strong>1/2</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Chi-Square (χ²) Test</h3>
+      <p>Tests whether observed data fit an expected genetic ratio.</p>
+      <p style="text-align:center;margin:0.5rem 0"><span class="fi">χ² = Σ (observed - expected)² / expected</span></p>
+      <p>Degrees of freedom = number of phenotypic classes - 1. Compare your χ² to the critical value at p = 0.05. If χ² is less than the critical value, the data fit the expected ratio (fail to reject the null hypothesis).</p>
+      <div class="ex">
+        <div class="tag">Example</div>
+        You cross Aa × Aa and get 85 dominant and 15 recessive (100 total). Expected for 3:1 is 75 and 25. χ² = (85-75)²/75 + (15-25)²/25 = 100/75 + 100/25 = 1.33 + 4.0 = <strong>5.33</strong>. With 1 df, the critical value is 3.84. Since 5.33 > 3.84, you reject the null: the data do NOT fit a 3:1 ratio.
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== S2: EXTENSIONS =========== -->
+  <div class="section" id="s2">
+    <div class="stag">Section 02</div>
+    <div class="stitle">Extensions of Mendelism</div>
+    <p class="ssub">When traits don't follow simple dominant/recessive rules.</p>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Incomplete Dominance</h3>
+        <p>The heterozygote is an <strong>intermediate blend</strong> of the two homozygotes. The F2 ratio shifts from 3:1 to <span class="fi">1:2:1</span>.</p>
+        <div class="ex"><div class="tag">Example</div>Red (RR) × White (R'R') snapdragons produce <strong>pink</strong> (RR') offspring. F2: 1 red : 2 pink : 1 white.</div>
+      </div>
+      <div class="card">
+        <h3>Codominance</h3>
+        <p>Both alleles are <strong>fully and separately expressed</strong> in the heterozygote (no blending).</p>
+        <div class="ex"><div class="tag">Example</div>Blood type AB: the I<sup>A</sup>I<sup>B</sup> genotype puts <em>both</em> A and B antigens on red blood cells. Both alleles produce their protein independently.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Multiple Alleles: ABO Blood Group</h3>
+      <p>Three alleles exist in the population (I<sup>A</sup>, I<sup>B</sup>, i), but each person carries only two. I<sup>A</sup> and I<sup>B</sup> are codominant; both are dominant over i.</p>
+      <table class="tbl">
+        <tr><th>Genotype</th><th>Blood Type</th><th>Antigens</th><th>Antibodies</th></tr>
+        <tr><td>I<sup>A</sup>I<sup>A</sup> or I<sup>A</sup>i</td><td>A</td><td>A</td><td>Anti-B</td></tr>
+        <tr><td>I<sup>B</sup>I<sup>B</sup> or I<sup>B</sup>i</td><td>B</td><td>B</td><td>Anti-A</td></tr>
+        <tr><td>I<sup>A</sup>I<sup>B</sup></td><td>AB</td><td>Both A and B</td><td>Neither</td></tr>
+        <tr><td>ii</td><td>O</td><td>Neither</td><td>Anti-A and Anti-B</td></tr>
+      </table>
+      <p style="font-size:0.88rem;color:var(--text-soft)">Type O = universal donor (no antigens). Type AB = universal recipient (no antibodies).</p>
+    </div>
+
+    <div class="card">
+      <h3>Epistasis</h3>
+      <p>One gene <strong>masks or modifies</strong> the expression of a different gene, producing modified dihybrid ratios.</p>
+      <table class="tbl">
+        <tr><th>Type</th><th>Ratio</th><th>Mechanism</th></tr>
+        <tr><td>Recessive epistasis</td><td>9:3:4</td><td>Homozygous recessive at one locus blocks expression of the other. Example: Labrador coat color (ee = yellow regardless of B locus).</td></tr>
+        <tr><td>Duplicate recessive</td><td>9:7</td><td>Homozygous recessive at either locus blocks the pathway.</td></tr>
+        <tr><td>Duplicate dominant</td><td>15:1</td><td>A dominant allele at either locus is sufficient.</td></tr>
+      </table>
+      <div class="kp"><div class="tag">Key Point</div>Any time you see a modified 9:3:3:1 ratio on an exam, think epistasis. The specific modification tells you the type.</div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Pleiotropy &amp; Polygenic Traits</h3>
+        <p><strong>Pleiotropy</strong>: one gene affects <em>multiple</em> traits. The sickle cell allele impacts blood, spleen, heart, brain, and kidneys.</p>
+        <p><strong>Polygenic inheritance</strong>: many genes contribute to one continuous trait (bell-curve distribution). Height, skin color, and weight are classic examples. Strongly influenced by environment.</p>
+      </div>
+      <div class="card">
+        <h3>Penetrance, Expressivity &amp; Environment</h3>
+        <p><strong>Penetrance</strong>: the % of individuals with a given genotype who actually show the phenotype. Can be complete (100%) or incomplete.</p>
+        <p><strong>Expressivity</strong>: how strongly a genotype is expressed; can vary across individuals.</p>
+        <p><strong>Lethal alleles</strong>: some alleles are lethal when homozygous, altering expected ratios (e.g., 2:1 instead of 3:1). Example: yellow mice (A<sup>Y</sup>A<sup>Y</sup> is lethal).</p>
+        <p style="font-size:0.88rem;margin-top:0.3rem">Phenotype = genotype + environment. Example: Siamese cats have temperature-sensitive pigmentation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== S3: CHROMOSOMES & LINKAGE =========== -->
+  <div class="section" id="s3">
+    <div class="stag">Section 03</div>
+    <div class="stitle">Chromosomes &amp; Linkage</div>
+    <p class="ssub">Sex determination, X-linked inheritance, linked genes, and genetic mapping.</p>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Sex Determination</h3>
+        <p>Humans: <span class="fi">XX = female</span>, <span class="fi">XY = male</span>. The <strong>SRY gene</strong> on Y triggers male development.</p>
+        <p style="font-size:0.88rem;color:var(--text-soft)">Other systems: ZW (birds: ZZ=male), XO (grasshoppers), haplodiploidy (bees: haploid males, diploid females).</p>
+      </div>
+      <div class="card">
+        <h3>X-Inactivation</h3>
+        <p>In female mammals, one X per cell is randomly inactivated (forming a <strong>Barr body</strong>) for dosage compensation. This creates <strong>mosaic</strong> expression of X-linked genes in heterozygous females.</p>
+        <div class="ex"><div class="tag">Example</div>Calico cats have patches of orange and black fur because different cells inactivated different X chromosomes.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>X-Linked Inheritance</h3>
+      <p>Males are <strong>hemizygous</strong> for X-linked genes (one copy only), so a single recessive allele on X is expressed. Females need two recessive copies. This is why X-linked recessive disorders are far more common in males.</p>
+      <p><strong>Inheritance patterns:</strong></p>
+      <p style="margin-left:1rem">An affected father (X<sup>a</sup>Y) passes the allele to <em>all daughters</em> (carriers) but <em>no sons</em>.<br>
+      A carrier mother (X<sup>A</sup>X<sup>a</sup>) passes it to 1/2 of sons (affected) and 1/2 of daughters (carriers).</p>
+      <div class="ex"><div class="tag">Examples</div>Hemophilia, red-green color blindness, Duchenne muscular dystrophy.</div>
+    </div>
+
+    <div class="card">
+      <h3>Genetic Linkage &amp; Recombination</h3>
+      <p>Genes on the <strong>same chromosome</strong> are linked and tend to be inherited together, violating independent assortment. In a dihybrid testcross, linked genes produce offspring that deviate from the 1:1:1:1 ratio: <strong>parental classes are over-represented</strong> and recombinant classes are under-represented.</p>
+      <p><strong>Crossing over</strong> during prophase I of meiosis can break linkage by swapping segments between homologous chromosomes, producing recombinant gametes.</p>
+      <p><strong>Recombination frequency (RF)</strong> = (recombinants / total offspring) × 100%. This measures map distance:</p>
+      <p style="text-align:center;margin:0.4rem 0"><span class="fi">1% RF = 1 centiMorgan (cM) = 1 map unit</span></p>
+      <p>Maximum RF = 50%. Genes farther apart recombine more often (up to that cap).</p>
+      <div class="kp"><div class="tag">Three-Point Testcross</div>Maps three linked genes at once. The <strong>least frequent class = double crossover</strong>. Compare it to the parental class to identify which gene is in the middle.</div>
+    </div>
+  </div>
+
+  <!-- =========== S4: DNA STRUCTURE & REPLICATION =========== -->
+  <div class="section" id="s4">
+    <div class="stag">Section 04</div>
+    <div class="stitle">DNA Structure &amp; Replication</div>
+    <p class="ssub">The molecule, the base-pairing rules, and how it copies itself before every cell division.</p>
+
+    <div class="card">
+      <h3>DNA Structure</h3>
+      <p>A <strong>double helix</strong> of two antiparallel polynucleotide strands (Watson &amp; Crick, 1953). Each nucleotide = deoxyribose sugar + phosphate group + nitrogenous base. The sugar-phosphate backbone is on the outside; the bases face inward, joined by hydrogen bonds.</p>
+      <p><strong>Chargaff's base-pairing rules:</strong></p>
+      <p style="margin-left:1rem"><span class="fi">A = T</span> (2 H-bonds) &nbsp;&nbsp; <span class="fi">G ≡ C</span> (3 H-bonds)</p>
+      <p>Purines (A, G) always pair with pyrimidines (T, C). So in any dsDNA: %A = %T, %G = %C, and % purines = % pyrimidines.</p>
+      <div class="kp"><div class="tag">Consequence</div>Higher G-C content means more hydrogen bonds and a <strong>higher melting temperature</strong> (harder to denature).</div>
+    </div>
+
+    <div class="card">
+      <h3>DNA Replication</h3>
+      <p><strong>Semiconservative</strong> (Meselson-Stahl experiment): each daughter molecule has one old strand and one new strand. Replication is <strong>bidirectional</strong> from origins of replication and always proceeds <span class="fi">5' → 3'</span>.</p>
+      <p>Because the two strands are antiparallel, one strand can be built continuously and the other cannot:</p>
+      <p style="margin-left:1rem"><strong>Leading strand:</strong> synthesized continuously toward the fork.<br>
+      <strong>Lagging strand:</strong> synthesized in short <strong>Okazaki fragments</strong> away from the fork, then joined.</p>
+
+      <table class="tbl">
+        <tr><th>Enzyme</th><th>Role</th></tr>
+        <tr><td>Helicase</td><td>Unwinds the double helix at the fork</td></tr>
+        <tr><td>SSB proteins</td><td>Stabilize the separated single strands</td></tr>
+        <tr><td>Topoisomerase</td><td>Relieves torsional strain ahead of the fork</td></tr>
+        <tr><td>Primase</td><td>Synthesizes short RNA primers to start each new segment</td></tr>
+        <tr><td>DNA Pol III</td><td>Main replication enzyme; extends primers 5'→3'; proofreads (3'→5' exonuclease)</td></tr>
+        <tr><td>DNA Pol I</td><td>Removes RNA primers and fills with DNA</td></tr>
+        <tr><td>Ligase</td><td>Seals nicks between Okazaki fragments</td></tr>
+        <tr><td>Telomerase</td><td>Extends telomeres at chromosome ends (active in germ/stem cells)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Prokaryotic vs. Eukaryotic Replication</h3>
+      <table class="tbl">
+        <tr><th>Feature</th><th>Prokaryotes</th><th>Eukaryotes</th></tr>
+        <tr><td>Chromosome</td><td>Single, circular</td><td>Multiple, linear</td></tr>
+        <tr><td>Origins</td><td>1 (oriC)</td><td>Thousands</td></tr>
+        <tr><td>Speed</td><td>~1,000 nt/sec</td><td>~50 nt/sec</td></tr>
+        <tr><td>Main polymerase</td><td>Pol III</td><td>Pol δ and Pol ε</td></tr>
+        <tr><td>Okazaki fragments</td><td>~1,000-2,000 nt</td><td>~100-200 nt</td></tr>
+        <tr><td>Telomere issue?</td><td>No (circular)</td><td>Yes (telomerase needed)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========== S5: TRANSCRIPTION & TRANSLATION =========== -->
+  <div class="section" id="s5">
+    <div class="stag">Section 05</div>
+    <div class="stitle">Transcription &amp; Translation</div>
+    <p class="ssub">From gene to protein, in two major steps.</p>
+
+    <div class="card">
+      <h3>The Central Dogma</h3>
+      <p style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--teal-dark);margin:0.4rem 0">DNA → <em>transcription</em> → mRNA → <em>translation</em> → Protein</p>
+      <p>Information flows DNA → RNA → protein. Reverse transcriptase (in retroviruses) can copy RNA → DNA, but protein is never reverse-translated back to nucleic acid.</p>
+    </div>
+
+    <div class="card">
+      <h3>Transcription (DNA → mRNA)</h3>
+      <p><strong>RNA polymerase</strong> reads the <strong>template strand</strong> 3'→5' and builds mRNA <span class="fi">5' → 3'</span>. The mRNA sequence matches the <strong>coding strand</strong> (except U replaces T).</p>
+      <p>Key elements: a <strong>promoter</strong> (where RNA polymerase binds) and a <strong>terminator</strong> (signal to stop).</p>
+      <p style="font-size:0.88rem;color:var(--text-soft)">In prokaryotes, transcription and translation are <strong>coupled</strong> (simultaneous). In eukaryotes, transcription occurs in the <strong>nucleus</strong>, translation in the <strong>cytoplasm</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Eukaryotic mRNA Processing</h3>
+      <p>Before leaving the nucleus, pre-mRNA is modified:</p>
+      <p style="margin-left:1rem">1. <strong>5' cap</strong> (modified guanine): protects mRNA, helps ribosomes bind.<br>
+      2. <strong>3' poly-A tail</strong> (~200 adenines): protects from degradation, aids nuclear export.<br>
+      3. <strong>Splicing</strong>: the <strong>spliceosome</strong> removes <strong>introns</strong> and joins <strong>exons</strong>.</p>
+      <p><strong>Alternative splicing</strong> lets one gene produce multiple different proteins by including different combinations of exons. This dramatically increases protein diversity.</p>
+      <div class="kp"><div class="tag">Memory Trick</div><strong>Ex</strong>ons are <strong>Ex</strong>pressed. <strong>In</strong>trons are <strong>In</strong> the trash.</div>
+    </div>
+
+    <div class="card">
+      <h3>The Genetic Code</h3>
+      <p>Three nucleotides = one <strong>codon</strong> = one amino acid. <span class="fi">64 codons</span> code for <span class="fi">20 amino acids</span> (plus 3 stop signals).</p>
+      <p>The code is <strong>degenerate</strong> (redundant): most amino acids have multiple codons (usually varying at the 3rd position). It is also <strong>universal</strong> (same code in nearly all organisms), <strong>non-overlapping</strong>, and read in a fixed reading frame.</p>
+      <p><strong>Start codon:</strong> <span class="fi">AUG</span> (methionine). Sets the reading frame.</p>
+      <p><strong>Stop codons:</strong> <span class="fi">UAA, UAG, UGA</span>. Recognized by release factors, not by tRNA.</p>
+      <div class="kp"><div class="tag">Memory Trick</div>"U Are Annoying, U Are Gone, U Go Away" for UAA, UAG, UGA.</div>
+    </div>
+
+    <div class="card">
+      <h3>Translation (mRNA → Protein)</h3>
+      <p>Occurs on <strong>ribosomes</strong>. tRNA molecules carry amino acids and have an <strong>anticodon</strong> that pairs with the mRNA codon.</p>
+      <p>The ribosome has three sites: <strong>A</strong> (aminoacyl: incoming tRNA), <strong>P</strong> (peptidyl: growing chain), <strong>E</strong> (exit: empty tRNA leaves).</p>
+      <p style="margin-left:1rem"><strong>Initiation:</strong> Small subunit binds mRNA at AUG; initiator tRNA enters P site; large subunit joins.<br>
+      <strong>Elongation:</strong> New tRNA enters A site, peptide bond forms (catalyzed by ribosomal RNA), ribosome translocates one codon.<br>
+      <strong>Termination:</strong> Stop codon enters A site, release factor binds, polypeptide is released.</p>
+      <div class="ex"><div class="tag">Example</div>mRNA: <span class="fi">5'-AUG-GCA-UUC-UAA-3'</span> → Met-Ala-Phe-STOP. The protein is three amino acids long.</div>
+    </div>
+  </div>
+
+  <!-- =========== S6: GENE REGULATION =========== -->
+  <div class="section" id="s6">
+    <div class="stag">Section 06</div>
+    <div class="stitle">Gene Regulation</div>
+    <p class="ssub">How cells turn genes on and off at the right time and place.</p>
+
+    <div class="card">
+      <h3>Prokaryotic: The Operon Model</h3>
+      <p>An <strong>operon</strong> is a cluster of co-regulated genes under one promoter, transcribed as a single mRNA. Components: <strong>promoter</strong>, <strong>operator</strong> (repressor binding site), <strong>structural genes</strong>, and a <strong>regulatory gene</strong> (encodes the repressor protein).</p>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h3>lac Operon (Inducible)</h3>
+        <p>Controls lactose digestion.</p>
+        <p><strong>No lactose:</strong> repressor binds operator → OFF.</p>
+        <p><strong>Lactose present:</strong> allolactose (inducer) removes repressor → ON.</p>
+        <p><strong>Maximum expression</strong> requires <em>both</em>: lactose present AND glucose absent. When glucose is low, cAMP rises, and the CAP-cAMP complex binds upstream to boost transcription.</p>
+        <div class="warn"><div class="tag">Exam Favorite</div>Both conditions must be met: lactose present AND glucose absent. If either condition fails, expression is reduced or absent.</div>
+      </div>
+      <div class="card">
+        <h3>trp Operon (Repressible)</h3>
+        <p>Controls tryptophan synthesis.</p>
+        <p><strong>Trp absent:</strong> repressor is inactive → operon ON (cell makes its own trp).</p>
+        <p><strong>Trp present:</strong> tryptophan acts as a <strong>corepressor</strong>, binds and activates the repressor → binds operator → OFF.</p>
+        <p style="font-size:0.88rem;color:var(--text-soft)">Logic: why waste energy making tryptophan if you already have it?</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Eukaryotic Gene Regulation (Multiple Levels)</h3>
+      <table class="tbl">
+        <tr><th>Level</th><th>Mechanism</th></tr>
+        <tr><td>Chromatin</td><td>Histone acetylation loosens chromatin (ON). DNA methylation typically silences genes (OFF).</td></tr>
+        <tr><td>Transcriptional</td><td>Transcription factors, enhancers, silencers, mediator complexes control RNA polymerase access.</td></tr>
+        <tr><td>Post-transcriptional</td><td>Alternative splicing, mRNA stability, miRNA (degrades mRNA or blocks translation).</td></tr>
+        <tr><td>Translational</td><td>Regulation of initiation factors.</td></tr>
+        <tr><td>Post-translational</td><td>Protein folding, phosphorylation, ubiquitination (tagging for degradation).</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========== S7: MUTATION & REPAIR =========== -->
+  <div class="section" id="s7">
+    <div class="stag">Section 07</div>
+    <div class="stitle">Mutation &amp; DNA Repair</div>
+    <p class="ssub">Types of mutations, what causes them, and how cells fix them.</p>
+
+    <div class="card">
+      <h3>Point Mutations</h3>
+      <table class="tbl">
+        <tr><th>Type</th><th>What Happens</th><th>Effect on Protein</th></tr>
+        <tr><td>Silent</td><td>Base changes, but same amino acid (degeneracy)</td><td>None</td></tr>
+        <tr><td>Missense</td><td>Base changes, different amino acid</td><td>May or may not affect function</td></tr>
+        <tr><td>Nonsense</td><td>Base change creates a premature stop codon</td><td>Truncated, usually nonfunctional protein</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Frameshift Mutations</h3>
+      <p>Insertions or deletions of nucleotides that are <strong>not multiples of 3</strong> shift the entire reading frame downstream. Almost always devastating to protein function.</p>
+      <div class="ex"><div class="tag">Example</div>Original: <span class="fi">AUG-GCA-UUC</span> → Met-Ala-Phe. Delete one "G": <span class="fi">AUG-CAU-UC...</span> The reading frame is scrambled from the deletion point onward.</div>
+      <p style="font-size:0.88rem;color:var(--text-soft)">Insertions/deletions of exactly 3 (or multiples) add/remove amino acids but don't shift the frame.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mutagens</h3>
+      <p><strong>Chemical:</strong> base analogs (5-bromouracil), alkylating agents, deaminating agents, intercalating agents (cause frameshifts).</p>
+      <p><strong>Physical:</strong> UV light → thymine dimers. X-rays → strand breaks.</p>
+      <p><strong>Biological:</strong> transposons (jumping genes).</p>
+    </div>
+
+    <div class="card">
+      <h3>DNA Repair Mechanisms</h3>
+      <table class="tbl">
+        <tr><th>Mechanism</th><th>What It Fixes</th><th>Notes</th></tr>
+        <tr><td>Proofreading</td><td>Misincorporated bases during replication</td><td>DNA Pol III's 3'→5' exonuclease</td></tr>
+        <tr><td>Mismatch repair</td><td>Base mismatches after replication</td><td>Detects and excises the error</td></tr>
+        <tr><td>Nucleotide excision repair (NER)</td><td>Bulky lesions (thymine dimers)</td><td>Defective in <strong>xeroderma pigmentosum</strong></td></tr>
+        <tr><td>Base excision repair (BER)</td><td>Single damaged bases</td><td>Uses glycosylase to remove the base</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========== S8: CHROMOSOME VARIATION =========== -->
+  <div class="section" id="s8">
+    <div class="stag">Section 08</div>
+    <div class="stitle">Chromosome Variation</div>
+    <p class="ssub">Changes in chromosome number and structure.</p>
+
+    <div class="card">
+      <h3>Aneuploidy (Wrong Number of Individual Chromosomes)</h3>
+      <p>Caused by <strong>nondisjunction</strong>: failure of chromosomes to separate during meiosis. Results in gametes with extra or missing chromosomes.</p>
+      <p><strong>Monosomy</strong> (2n - 1): one chromosome missing. <strong>Trisomy</strong> (2n + 1): one extra.</p>
+      <table class="tbl">
+        <tr><th>Condition</th><th>Karyotype</th><th>Key Features</th></tr>
+        <tr><td>Down syndrome</td><td>Trisomy 21</td><td>Most common autosomal trisomy</td></tr>
+        <tr><td>Edwards syndrome</td><td>Trisomy 18</td><td>Severe; most die in infancy</td></tr>
+        <tr><td>Patau syndrome</td><td>Trisomy 13</td><td>Severe; most die in infancy</td></tr>
+        <tr><td>Turner syndrome</td><td>45, XO</td><td>Female; only viable human monosomy</td></tr>
+        <tr><td>Klinefelter syndrome</td><td>47, XXY</td><td>Male; tall, often infertile</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Polyploidy &amp; Structural Changes</h3>
+      <p><strong>Polyploidy</strong> (3n, 4n, etc.): extra complete sets of chromosomes. Common and important in plants, rare and usually lethal in animals.</p>
+      <p><strong>Structural rearrangements:</strong></p>
+      <p style="margin-left:1rem"><strong>Deletion</strong>: segment lost. Example: Cri-du-chat (5p deletion).<br>
+      <strong>Duplication</strong>: segment repeated (gene dosage effects).<br>
+      <strong>Inversion</strong>: segment flipped 180&deg;. Paracentric (no centromere) vs. pericentric (includes centromere).<br>
+      <strong>Translocation</strong>: segment moves to a different chromosome. Reciprocal (exchange) vs. Robertsonian (two acrocentrics fuse).</p>
+    </div>
+  </div>
+
+  <!-- =========== S9: BIOTECH =========== -->
+  <div class="section" id="s9">
+    <div class="stag">Section 09</div>
+    <div class="stitle">Biotechnology Toolkit</div>
+    <p class="ssub">The key techniques for cutting, copying, analyzing, and editing DNA.</p>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Restriction Enzymes &amp; Cloning</h3>
+        <p><strong>Restriction enzymes</strong> cut DNA at palindromic sequences, producing <strong>sticky ends</strong> (preferred for cloning) or blunt ends. <strong>DNA ligase</strong> seals the fragments together.</p>
+        <p>Gene cloning: cut both the gene insert and a plasmid vector with the same enzyme, ligate, transform into bacteria, and select on antibiotic plates.</p>
+        <p style="font-size:0.88rem;color:var(--text-soft)"><strong>cDNA library</strong> (from mRNA via reverse transcriptase) = expressed genes only. <strong>Genomic library</strong> = entire genome fragments.</p>
+      </div>
+      <div class="card">
+        <h3>PCR</h3>
+        <p>Amplifies a specific DNA target exponentially. Three steps per cycle:</p>
+        <p style="margin-left:1rem">1. <strong>Denature</strong> (~95&deg;C): strands separate.<br>
+        2. <strong>Anneal</strong> (~55&deg;C): primers bind flanking regions.<br>
+        3. <strong>Extend</strong> (~72&deg;C): Taq polymerase builds new strands.</p>
+        <p>After n cycles: <span class="fi">2<sup>n</sup></span> copies. Taq is essential because it survives the repeated 95&deg;C denaturation steps.</p>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Gel Electrophoresis</h3>
+        <p>Separates DNA by <strong>size</strong>. DNA is negative (phosphates), migrates toward the positive electrode. <strong>Smaller = faster = farther</strong>.</p>
+        <div class="kp"><div class="tag">Memory Trick</div><strong>SNoW DRoP</strong>: Southern = DNA, Northern = RNA, Western = Protein.</div>
+      </div>
+      <div class="card">
+        <h3>CRISPR-Cas9</h3>
+        <p>Gene editing from bacterial immune defense. A <strong>guide RNA</strong> directs Cas9 nuclease to a specific sequence. Cas9 makes a <strong>double-strand break</strong>. Cell repair (NHEJ or HDR) knocks out a gene or inserts new sequence.</p>
+        <p style="font-size:0.88rem;color:var(--text-soft)">Applications: gene therapy, disease models, agriculture, functional genomics.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Other Techniques</h3>
+      <p><strong>Sanger sequencing:</strong> uses ddNTPs (chain terminators) to determine DNA sequence. <strong>DNA fingerprinting:</strong> uses STRs (short tandem repeats) for individual identification. <strong>Microarrays:</strong> measure expression of thousands of genes at once. <strong>Gene therapy:</strong> introducing a functional gene to correct a genetic disorder.</p>
+    </div>
+  </div>
+
+  <!-- =========== S10: POPULATION GENETICS =========== -->
+  <div class="section" id="s10">
+    <div class="stag">Section 10</div>
+    <div class="stitle">Population Genetics</div>
+    <p class="ssub">How allele frequencies change (or stay constant) in populations over time.</p>
+
+    <div class="card">
+      <h3>Hardy-Weinberg Equilibrium</h3>
+      <p>Allele frequencies stay constant across generations <strong>only if</strong> all five conditions are met (they never perfectly are in nature):</p>
+      <p style="margin-left:1rem">1. No mutation &nbsp; 2. Random mating &nbsp; 3. No natural selection &nbsp; 4. Infinite population &nbsp; 5. No gene flow</p>
+      <p style="margin-top:0.6rem">For two alleles (p = dominant, q = recessive):</p>
+      <p style="text-align:center;margin:0.4rem 0"><span class="fi">p + q = 1</span> &nbsp;&nbsp; <span class="fi">p² + 2pq + q² = 1</span></p>
+      <p>Where p² = freq(AA), 2pq = freq(Aa), q² = freq(aa).</p>
+      <div class="ex">
+        <div class="tag">Worked Example</div>
+        A recessive disorder affects 1 in 2,500 people. <br>
+        q² = 1/2,500 = 0.0004 → q = 0.02 → p = 0.98 → carrier frequency 2pq = 2(0.98)(0.02) = <strong>0.0392 ≈ 3.9%</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Forces of Evolution</h3>
+      <table class="tbl">
+        <tr><th>Force</th><th>Effect</th><th>Key Detail</th></tr>
+        <tr><td>Mutation</td><td>Creates new alleles</td><td>Raw material for evolution; slow on its own</td></tr>
+        <tr><td>Natural selection</td><td>Changes allele frequency based on fitness</td><td>The <strong>only adaptive</strong> force</td></tr>
+        <tr><td>Genetic drift</td><td>Random allele frequency changes</td><td>Strongest in small populations. Bottleneck &amp; founder effects.</td></tr>
+        <tr><td>Gene flow</td><td>Alleles move between populations</td><td>Tends to make populations more similar</td></tr>
+        <tr><td>Non-random mating</td><td>Changes genotype frequencies</td><td>Increases homozygosity (inbreeding) but doesn't change allele frequencies by itself</td></tr>
+      </table>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <h3>Types of Selection</h3>
+        <p><strong>Directional:</strong> favors one extreme (shifts curve).</p>
+        <p><strong>Stabilizing:</strong> favors the middle (narrows curve). Example: human birth weight.</p>
+        <p><strong>Disruptive:</strong> favors both extremes (splits curve).</p>
+        <p><strong>Balancing:</strong> maintains multiple alleles. <strong>Heterozygote advantage</strong> (sickle cell carriers resist malaria) is a key example.</p>
+      </div>
+      <div class="card">
+        <h3>Drift &amp; Inbreeding</h3>
+        <p><strong>Bottleneck effect:</strong> drastic population crash reduces genetic diversity.</p>
+        <p><strong>Founder effect:</strong> small group colonizes a new area with a subset of alleles.</p>
+        <p><strong>Inbreeding:</strong> mating between relatives increases homozygosity and the expression of harmful recessive alleles. Measured by the <strong>inbreeding coefficient (F)</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========== S11: KEY NUMBERS =========== -->
+  <div class="section" id="s11">
+    <div class="stag">Section 11</div>
+    <div class="stitle">Key Numbers &amp; Formulas</div>
+    <p class="ssub">The facts you need to have memorized cold.</p>
+
+    <div class="card">
+      <table class="tbl">
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Monohybrid phenotypic ratio (F2)</td><td><span class="fi">3:1</span></td></tr>
+        <tr><td>Dihybrid phenotypic ratio (F2)</td><td><span class="fi">9:3:3:1</span></td></tr>
+        <tr><td>Testcross heterozygote ratio</td><td><span class="fi">1:1</span></td></tr>
+        <tr><td>Testcross dihybrid (unlinked)</td><td><span class="fi">1:1:1:1</span></td></tr>
+        <tr><td>Codons / amino acids</td><td><span class="fi">64 / 20</span></td></tr>
+        <tr><td>Start codon</td><td><span class="fi">AUG</span> (methionine)</td></tr>
+        <tr><td>Stop codons</td><td><span class="fi">UAA, UAG, UGA</span></td></tr>
+        <tr><td>A-T / G-C hydrogen bonds</td><td><span class="fi">2 / 3</span></td></tr>
+        <tr><td>DNA synthesis direction</td><td><span class="fi">5' → 3'</span></td></tr>
+        <tr><td>RNA polymerase reads template</td><td><span class="fi">3' → 5'</span></td></tr>
+        <tr><td>Human chromosomes</td><td><span class="fi">46 (23 pairs)</span></td></tr>
+        <tr><td>Human protein-coding genes</td><td><span class="fi">~20,000-25,000</span></td></tr>
+        <tr><td>% human genome coding for protein</td><td><span class="fi">~1.5%</span></td></tr>
+        <tr><td>Hardy-Weinberg allele frequencies</td><td><span class="fi">p + q = 1</span></td></tr>
+        <tr><td>Hardy-Weinberg genotype frequencies</td><td><span class="fi">p² + 2pq + q² = 1</span></td></tr>
+        <tr><td>1 centiMorgan (cM)</td><td><span class="fi">1% recombination</span></td></tr>
+        <tr><td>Maximum recombination frequency</td><td><span class="fi">50%</span></td></tr>
+        <tr><td>PCR copies after n cycles</td><td><span class="fi">2<sup>n</sup></span></td></tr>
+        <tr><td>Chi-square formula</td><td><span class="fi">χ² = Σ(O-E)²/E</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- =========== QUIZ =========== -->
+  <div class="section" id="quiz">
+    <div class="stag">Test Yourself</div>
+    <div class="stitle">Self-Test Quiz</div>
+    <p class="ssub">25 questions covering all sections. Pick the best answer, then check your score.</p>
+    <div id="quiz-box"></div>
+    <div class="qc">
+      <button class="btn bp" onclick="checkQ()">Check My Answers</button>
+      <button class="btn bs" onclick="resetQ()">Reset</button>
+    </div>
+    <div class="qsc" id="qsc"><div class="big" id="sn"></div><div class="sm" id="sm"></div></div>
+  </div>
+
+  <!-- =========== FLASHCARDS =========== -->
+  <div class="section" id="fc">
+    <div class="stag">Review</div>
+    <div class="stitle">Flashcards</div>
+    <p class="ssub">Click to flip. Filter by topic.</p>
+    <div class="fcf" id="fcf"></div>
+    <div class="fc-grid" id="fcc"></div>
+  </div>
+
+  <div class="footer">Genetics Fundamentals &mdash; Intermediate Study Guide</div>
+</div>
+
+<script>
+const QD=[
+{q:"What phenotypic ratio does a monohybrid cross (Aa × Aa) produce?",o:["1:2:1","3:1","9:3:3:1","1:1"],a:1,e:"Aa × Aa produces 1 AA : 2 Aa : 1 aa. Since A is dominant over a, both AA and Aa show the dominant phenotype, giving a 3:1 phenotypic ratio."},
+{q:"Mendel's Law of Segregation corresponds to which meiotic event?",o:["Crossing over in prophase I","Separation of homologs in anaphase I","Separation of sister chromatids in anaphase II","Cytokinesis after meiosis II"],a:1,e:"Segregation corresponds to the separation of homologous chromosomes (and thus allele pairs) during anaphase I."},
+{q:"In a dihybrid cross (AaBb × AaBb), the 9:3:3:1 ratio confirms which law?",o:["Law of Segregation","Law of Independent Assortment","Law of Dominance","Chromosome Theory"],a:1,e:"The 9:3:3:1 ratio is the signature of independent assortment of genes on different chromosomes."},
+{q:"A cross produces a 9:3:4 phenotypic ratio. This is an example of:",o:["Incomplete dominance","Codominance","Recessive epistasis","Polygenic inheritance"],a:2,e:"A 9:3:4 ratio is a modified 9:3:3:1 where the 3 and 1 classes merge because homozygous recessive at one locus masks the other gene (recessive epistasis). Labrador coat color is the classic example."},
+{q:"Type AB blood demonstrates which genetic phenomenon?",o:["Incomplete dominance","Recessive epistasis","Codominance","Pleiotropy"],a:2,e:"In AB blood, both I^A and I^B alleles are fully expressed (both antigens present). This is codominance."},
+{q:"A yellow mouse cross (A^Y a × A^Y a) gives a 2:1 ratio instead of 3:1. Why?",o:["A^Y is recessive","A^Y A^Y is lethal","All A^Y mice are infertile","The cross is actually 1:1"],a:1,e:"A^Y A^Y is homozygous lethal. The embryos die, so only A^Y a (yellow) and aa (agouti) survive, giving a 2:1 ratio."},
+{q:"Males are more commonly affected by X-linked recessive disorders because they are:",o:["Homozygous for X-linked genes","Hemizygous for X-linked genes","Heterozygous for X-linked genes","Missing the X chromosome entirely"],a:1,e:"Males have only one X (hemizygous). A single recessive allele is expressed because there is no second X to mask it."},
+{q:"In a three-point testcross, the double crossover class tells you:",o:["Which genes are farthest apart","Which gene is in the middle","The total map distance","Whether genes are on different chromosomes"],a:1,e:"The least frequent (double crossover) class differs from parentals at the middle gene. Comparing them reveals which gene is in the center."},
+{q:"Two genes have 15% recombination. Their map distance is:",o:["15 cM","7.5 cM","30 cM","1.5 cM"],a:0,e:"1% recombination = 1 cM. So 15% RF = 15 cM."},
+{q:"Which base-pairing has 3 hydrogen bonds?",o:["A-T","A-U","G-C","G-T"],a:2,e:"G-C pairs are held by 3 hydrogen bonds; A-T pairs by only 2. More G-C = higher melting temperature."},
+{q:"DNA replication is semiconservative, meaning:",o:["Only half the DNA is replicated","Each daughter has one old strand and one new strand","The leading strand is conserved","Only one origin fires per cycle"],a:1,e:"Semiconservative: each daughter double helix contains one parental strand and one newly synthesized strand (Meselson-Stahl)."},
+{q:"Which enzyme removes RNA primers and replaces them with DNA?",o:["DNA Pol III","Primase","DNA Pol I","Ligase"],a:2,e:"DNA Polymerase I removes RNA primers (5'→3' exonuclease) and fills the gaps with DNA. Ligase then seals the remaining nicks."},
+{q:"In eukaryotic mRNA processing, introns are removed by the:",o:["Ribosome","Spliceosome","Proteasome","DNA ligase"],a:1,e:"The spliceosome (snRNPs + proteins) catalyzes the removal of introns and joining of exons in the nucleus."},
+{q:"The genetic code is described as 'degenerate' because:",o:["It contains errors","Multiple codons can specify the same amino acid","It only works in simple organisms","Stop codons have no function"],a:1,e:"Degenerate (redundant) means most amino acids are encoded by more than one codon, typically varying at the third position."},
+{q:"Which is the start codon, and what amino acid does it code for?",o:["UAG; tryptophan","AUG; methionine","UGA; serine","GUG; valine"],a:1,e:"AUG codes for methionine and serves as the universal start codon, setting the reading frame."},
+{q:"In the lac operon, maximum transcription requires:",o:["Lactose present + glucose present","Lactose absent + glucose absent","Lactose present + glucose absent","Lactose absent + glucose present"],a:2,e:"Lactose removes the repressor (turns operon ON), and glucose absence raises cAMP so CAP-cAMP boosts transcription to maximum."},
+{q:"Tryptophan acts as a _____ in the trp operon.",o:["Inducer","Corepressor","Enhancer","Activator"],a:1,e:"Tryptophan binds the trp repressor (acting as corepressor), activating it to bind the operator and block transcription."},
+{q:"An insertion of 1 nucleotide into a coding sequence causes a:",o:["Silent mutation","Missense mutation","Nonsense mutation","Frameshift mutation"],a:3,e:"1 nucleotide is not a multiple of 3, so it shifts the entire reading frame downstream. This is a frameshift mutation."},
+{q:"Xeroderma pigmentosum results from defective:",o:["Mismatch repair","Proofreading","Nucleotide excision repair","Base excision repair"],a:2,e:"NER normally removes bulky lesions like thymine dimers caused by UV light. Without it, patients are extremely sensitive to sunlight."},
+{q:"Turner syndrome (45, XO) is significant because it is the only viable human:",o:["Trisomy","Monosomy","Polyploidy","Deletion"],a:1,e:"All autosomal monosomies are lethal. Turner syndrome (missing one X) is the only human monosomy compatible with life."},
+{q:"In gel electrophoresis, DNA migrates toward the:",o:["Negative electrode (cathode)","Positive electrode (anode)","Neither; it stays in the wells","It depends on fragment size"],a:1,e:"DNA is negatively charged (phosphate groups) and moves toward the positive electrode. Smaller fragments travel farther."},
+{q:"How many copies of a target does PCR produce after 25 cycles?",o:["25","50","2²⁵ (~33.5 million)","25²"],a:2,e:"PCR doubles the target each cycle: 2^n copies after n cycles. 2^25 = 33,554,432."},
+{q:"CRISPR-Cas9 finds its genomic target using a:",o:["Restriction enzyme","DNA primer","Guide RNA","Transposon"],a:2,e:"A guide RNA (gRNA) complementary to the target sequence directs the Cas9 nuclease to make a double-strand break at that precise location."},
+{q:"If q² = 0.09 in a Hardy-Weinberg population, the carrier frequency (2pq) is:",o:["0.09","0.42","0.21","0.49"],a:1,e:"q² = 0.09 → q = 0.3 → p = 0.7 → 2pq = 2(0.7)(0.3) = 0.42."},
+{q:"Which evolutionary force is the only one that is adaptive?",o:["Mutation","Genetic drift","Gene flow","Natural selection"],a:3,e:"Natural selection is the only force that consistently produces adaptations by favoring alleles that increase fitness."}
+];
+
+function buildQ(){const c=document.getElementById('quiz-box');c.innerHTML='';QD.forEach((q,i)=>{const d=document.createElement('div');d.className='qq';d.innerHTML=`<div class="qn">Question ${i+1}</div><p class="qt">${q.q}</p><ul class="qo">${q.o.map((o,j)=>`<li><label id="l${i}-${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label></li>`).join('')}</ul><div class="qfb" id="f${i}"></div>`;c.appendChild(d)})}
+function checkQ(){let s=0;QD.forEach((q,i)=>{const sel=document.querySelector(`input[name="q${i}"]:checked`);const fb=document.getElementById('f'+i);q.o.forEach((_,j)=>document.getElementById(`l${i}-${j}`).className='');if(sel){const v=+sel.value;if(v===q.a){s++;document.getElementById(`l${i}-${v}`).className='ok';fb.className='qfb show y';fb.textContent='✓ '+q.e}else{document.getElementById(`l${i}-${v}`).className='no';document.getElementById(`l${i}-${q.a}`).className='sr';fb.className='qfb show n';fb.textContent='✗ '+q.e}}else{document.getElementById(`l${i}-${q.a}`).className='sr';fb.className='qfb show n';fb.textContent='Not answered. '+q.e}});const sc=document.getElementById('qsc');const p=Math.round(s/QD.length*100);document.getElementById('sn').textContent=s+' / '+QD.length;document.getElementById('sm').textContent=p+'% — '+(p>=90?'Outstanding!':p>=75?'Great work!':p>=60?'Good effort. Review the sections you missed.':'Keep studying and try again!');sc.style.display='block';sc.scrollIntoView({behavior:'smooth',block:'center'})}
+function resetQ(){QD.forEach((q,i)=>{document.querySelectorAll(`input[name="q${i}"]`).forEach(r=>r.checked=false);q.o.forEach((_,j)=>document.getElementById(`l${i}-${j}`).className='');document.getElementById('f'+i).className='qfb'});document.getElementById('qsc').style.display='none';document.getElementById('quiz-box').scrollIntoView({behavior:'smooth'})}
+
+const FD=[
+{f:"What is the difference between genotype and phenotype?",b:"Genotype = the alleles you carry (e.g., Bb). Phenotype = the observable trait that results (e.g., brown eyes).",c:"Mendelian"},
+{f:"State Mendel's Law of Segregation.",b:"Two alleles for a gene separate during gamete formation; each gamete gets one. Corresponds to homolog separation in anaphase I.",c:"Mendelian"},
+{f:"What is a testcross and what does it tell you?",b:"Cross a dominant phenotype with a homozygous recessive (aa). If any recessive offspring appear, the parent is Aa (not AA).",c:"Mendelian"},
+{f:"Monohybrid cross ratio? Dihybrid?",b:"Monohybrid (Aa×Aa): 3:1 phenotypic. Dihybrid (AaBb×AaBb): 9:3:3:1 phenotypic.",c:"Mendelian"},
+{f:"What is the chi-square test for?",b:"Tests whether observed offspring data fit an expected genetic ratio. Compare χ² to critical value at p = 0.05.",c:"Mendelian"},
+{f:"Incomplete dominance vs. codominance?",b:"Incomplete: heterozygote is a blend (pink flowers). Codominance: both alleles fully expressed (AB blood has both antigens).",c:"Extensions"},
+{f:"What is epistasis?",b:"One gene masks/modifies another gene's expression. Produces modified 9:3:3:1 ratios (9:3:4, 9:7, 15:1, etc.).",c:"Extensions"},
+{f:"Pleiotropy vs. polygenic inheritance?",b:"Pleiotropy: one gene → many traits (sickle cell). Polygenic: many genes → one trait with continuous distribution (height).",c:"Extensions"},
+{f:"What are lethal alleles?",b:"Alleles that are lethal when homozygous, modifying expected ratios (e.g., 2:1 instead of 3:1). Example: yellow mice.",c:"Extensions"},
+{f:"Why are X-linked recessive traits more common in males?",b:"Males are hemizygous (one X). One recessive allele is expressed; no second X to mask it.",c:"Chromosomes"},
+{f:"What is X-inactivation?",b:"Random shutdown of one X per cell in female mammals → Barr body. Creates mosaic expression. Example: calico cats.",c:"Chromosomes"},
+{f:"What is 1 centiMorgan?",b:"1% recombination frequency = 1 map unit. Measures distance between linked genes.",c:"Linkage"},
+{f:"Maximum recombination frequency?",b:"50%. At this point genes behave as if unlinked.",c:"Linkage"},
+{f:"How does a three-point testcross work?",b:"Map three linked genes at once. The least frequent class = double crossover; compare to parentals to find the middle gene.",c:"Linkage"},
+{f:"Chargaff's base pairing rules?",b:"A=T (2 H-bonds), G≡C (3 H-bonds). In dsDNA: %A=%T, %G=%C, %purines=%pyrimidines.",c:"DNA"},
+{f:"What is semiconservative replication?",b:"Each daughter DNA has one parental strand + one new strand. Proven by Meselson-Stahl.",c:"DNA"},
+{f:"Leading strand vs. lagging strand?",b:"Leading: continuous synthesis toward the fork. Lagging: discontinuous Okazaki fragments away from the fork. Both built 5'→3'.",c:"DNA"},
+{f:"Name four key replication enzymes and their roles.",b:"Helicase (unwinds), Primase (RNA primer), DNA Pol III (synthesizes + proofreads), Ligase (seals Okazaki fragments).",c:"DNA"},
+{f:"State the Central Dogma.",b:"DNA → transcription → mRNA → translation → Protein.",c:"Gene Expression"},
+{f:"Three eukaryotic mRNA modifications?",b:"5' cap (protection + ribosome binding), 3' poly-A tail (stability), splicing (introns removed, exons joined by spliceosome).",c:"Gene Expression"},
+{f:"What is alternative splicing?",b:"Different exon combinations from the same gene produce different mRNAs/proteins. Greatly increases protein diversity.",c:"Gene Expression"},
+{f:"How many codons? How many amino acids?",b:"64 codons, 20 amino acids (code is degenerate/redundant). Plus 3 stop codons.",c:"Genetic Code"},
+{f:"Start codon and stop codons?",b:"Start: AUG (methionine). Stop: UAA, UAG, UGA.",c:"Genetic Code"},
+{f:"Three ribosomal sites?",b:"A (aminoacyl: incoming tRNA), P (peptidyl: growing chain), E (exit: empty tRNA).",c:"Gene Expression"},
+{f:"How does the lac operon work?",b:"Inducible. Lactose removes repressor (ON). Max expression also needs glucose absent (high cAMP → CAP activation).",c:"Regulation"},
+{f:"How does the trp operon work?",b:"Repressible. Tryptophan = corepressor; activates repressor → binds operator → OFF. No trp = operon ON.",c:"Regulation"},
+{f:"Levels of eukaryotic gene regulation?",b:"Chromatin remodeling, transcriptional, post-transcriptional, translational, post-translational.",c:"Regulation"},
+{f:"Three types of point mutations?",b:"Silent (same aa), missense (different aa), nonsense (premature stop → truncated protein).",c:"Mutation"},
+{f:"What is a frameshift mutation?",b:"Insertion/deletion not a multiple of 3 → shifts reading frame → usually nonfunctional protein.",c:"Mutation"},
+{f:"What is NER and what disease results from its failure?",b:"Nucleotide excision repair removes bulky lesions like thymine dimers. Defective NER → xeroderma pigmentosum.",c:"Mutation"},
+{f:"What is nondisjunction?",b:"Failure of chromosomes to separate in meiosis → aneuploidy (trisomy or monosomy).",c:"Chromosomes"},
+{f:"Name three human aneuploidies.",b:"Down (trisomy 21), Turner (45,XO, only viable monosomy), Klinefelter (47,XXY).",c:"Chromosomes"},
+{f:"Four types of chromosomal structural changes?",b:"Deletion, duplication, inversion (paracentric/pericentric), translocation (reciprocal/Robertsonian).",c:"Chromosomes"},
+{f:"How does PCR work?",b:"Denature (95°C) → Anneal primers (55°C) → Extend with Taq polymerase (72°C). 2^n copies after n cycles.",c:"Biotech"},
+{f:"What does CRISPR-Cas9 do?",b:"Guide RNA directs Cas9 to a specific DNA sequence → double-strand break → gene knockout or insertion via cell repair.",c:"Biotech"},
+{f:"SNoW DRoP?",b:"Southern = DNA, Northern = RNA, Western = Protein.",c:"Biotech"},
+{f:"Hardy-Weinberg equations?",b:"p + q = 1. p² + 2pq + q² = 1. Start from q² (recessive phenotype frequency).",c:"Population"},
+{f:"Five conditions for Hardy-Weinberg equilibrium?",b:"No mutation, random mating, no selection, infinite population (no drift), no gene flow.",c:"Population"},
+{f:"What is genetic drift?",b:"Random allele frequency changes, strongest in small populations. Includes bottleneck and founder effects.",c:"Population"},
+{f:"What is heterozygote advantage?",b:"Heterozygotes have higher fitness than either homozygote → maintains both alleles (balancing selection). Classic: sickle cell vs. malaria.",c:"Population"},
+{f:"Three types of natural selection?",b:"Directional (favors one extreme), stabilizing (favors middle), disruptive (favors both extremes).",c:"Population"},
+];
+
+let ac='All';
+function gc(){return['All',...new Set(FD.map(f=>f.c))]}
+function bf(){document.getElementById('fcf').innerHTML=gc().map(c=>`<button class="fcb ${c==='All'?'active':''}" onclick="ff('${c}')">${c}</button>`).join('')}
+function ff(c){ac=c;document.querySelectorAll('.fcb').forEach(b=>b.classList.toggle('active',b.textContent===c));bfc()}
+function bfc(){const a=ac==='All'?FD:FD.filter(f=>f.c===ac);document.getElementById('fcc').innerHTML=a.map(f=>`<div class="fc" onclick="this.classList.toggle('fl')"><div class="fci"><div class="fcfr"><div class="t">${f.c}</div><div class="q">${f.f}</div><div class="h">click to flip</div></div><div class="fcbk"><div class="t">Answer</div><div class="a">${f.b}</div></div></div></div>`).join('')}
+
+document.addEventListener('DOMContentLoaded',()=>{buildQ();bf();bfc()});
+</script>
+</body>
+</html>
