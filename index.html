@@ -118,9 +118,40 @@
     .fcbk .a{font-size:0.92rem;line-height:1.65}
 
     .footer{text-align:center;padding:2rem 1rem;color:var(--text-soft);font-size:0.8rem;border-top:1px solid var(--border);margin-top:2rem}
-  </style>
+  
+/* ─── WCAG 2.1 AA: Visible focus indicators ─── */
+:focus-visible {
+  outline: 3px solid #005fcc !important;
+  outline-offset: 2px !important;
+}
+.tab-btn:focus-visible, .nav-btn:focus-visible {
+  outline: 3px solid #005fcc !important;
+  outline-offset: 2px !important;
+}
+/* ─── Skip link ─── */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: #005fcc;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0 0 6px 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+</style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
 
 <div class="hero">
   <div class="level-badge">Intermediate Level</div>
@@ -128,7 +159,7 @@
   <p class="sub">Core principles explained clearly, with enough depth to prepare you for exams. Plain language first, then the details.</p>
 </div>
 
-<div class="container">
+<div class="container" id="main-content" role="main">
 
   <div class="toc">
     <h2>Contents</h2>
@@ -337,7 +368,7 @@
 
     <div class="card">
       <h3>DNA Replication</h3>
-      <p><strong>Semiconservative</strong> (Meselson-Stahl experiment): each daughter molecule has one old strand and one new strand. Replication is <strong>bidirectional</strong> from origins of replication and always proceeds <span class="fi">5' → 3'</span>.</p>
+      <p><strong>Semiconservative</strong> (Meselson-Stahl experiment): each daughter molecule has one old strand and one new strand. Replication is <strong>bidirectional</strong> from origins of replication and always proceeds <span class="fi">5' <span aria-hidden="true">→</span> 3'</span>.</p>
       <p>Because the two strands are antiparallel, one strand can be built continuously and the other cannot:</p>
       <p style="margin-left:1rem"><strong>Leading strand:</strong> synthesized continuously toward the fork.<br>
       <strong>Lagging strand:</strong> synthesized in short <strong>Okazaki fragments</strong> away from the fork, then joined.</p>
@@ -348,7 +379,7 @@
         <tr><td>SSB proteins</td><td>Stabilize the separated single strands</td></tr>
         <tr><td>Topoisomerase</td><td>Relieves torsional strain ahead of the fork</td></tr>
         <tr><td>Primase</td><td>Synthesizes short RNA primers to start each new segment</td></tr>
-        <tr><td>DNA Pol III</td><td>Main replication enzyme; extends primers 5'→3'; proofreads (3'→5' exonuclease)</td></tr>
+        <tr><td>DNA Pol III</td><td>Main replication enzyme; extends primers 5'<span aria-hidden="true">→</span>3'; proofreads (3'<span aria-hidden="true">→</span>5' exonuclease)</td></tr>
         <tr><td>DNA Pol I</td><td>Removes RNA primers and fills with DNA</td></tr>
         <tr><td>Ligase</td><td>Seals nicks between Okazaki fragments</td></tr>
         <tr><td>Telomerase</td><td>Extends telomeres at chromosome ends (active in germ/stem cells)</td></tr>
@@ -377,13 +408,13 @@
 
     <div class="card">
       <h3>The Central Dogma</h3>
-      <p style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--teal-dark);margin:0.4rem 0">DNA → <em>transcription</em> → mRNA → <em>translation</em> → Protein</p>
-      <p>Information flows DNA → RNA → protein. Reverse transcriptase (in retroviruses) can copy RNA → DNA, but protein is never reverse-translated back to nucleic acid.</p>
+      <p style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--teal-dark);margin:0.4rem 0">DNA <span aria-hidden="true">→</span> <em>transcription</em> <span aria-hidden="true">→</span> mRNA <span aria-hidden="true">→</span> <em>translation</em> <span aria-hidden="true">→</span> Protein</p>
+      <p>Information flows DNA <span aria-hidden="true">→</span> RNA <span aria-hidden="true">→</span> protein. Reverse transcriptase (in retroviruses) can copy RNA <span aria-hidden="true">→</span> DNA, but protein is never reverse-translated back to nucleic acid.</p>
     </div>
 
     <div class="card">
-      <h3>Transcription (DNA → mRNA)</h3>
-      <p><strong>RNA polymerase</strong> reads the <strong>template strand</strong> 3'→5' and builds mRNA <span class="fi">5' → 3'</span>. The mRNA sequence matches the <strong>coding strand</strong> (except U replaces T).</p>
+      <h3>Transcription (DNA <span aria-hidden="true">→</span> mRNA)</h3>
+      <p><strong>RNA polymerase</strong> reads the <strong>template strand</strong> 3'<span aria-hidden="true">→</span>5' and builds mRNA <span class="fi">5' <span aria-hidden="true">→</span> 3'</span>. The mRNA sequence matches the <strong>coding strand</strong> (except U replaces T).</p>
       <p>Key elements: a <strong>promoter</strong> (where RNA polymerase binds) and a <strong>terminator</strong> (signal to stop).</p>
       <p style="font-size:0.88rem;color:var(--text-soft)">In prokaryotes, transcription and translation are <strong>coupled</strong> (simultaneous). In eukaryotes, transcription occurs in the <strong>nucleus</strong>, translation in the <strong>cytoplasm</strong>.</p>
     </div>
@@ -408,13 +439,13 @@
     </div>
 
     <div class="card">
-      <h3>Translation (mRNA → Protein)</h3>
+      <h3>Translation (mRNA <span aria-hidden="true">→</span> Protein)</h3>
       <p>Occurs on <strong>ribosomes</strong>. tRNA molecules carry amino acids and have an <strong>anticodon</strong> that pairs with the mRNA codon.</p>
       <p>The ribosome has three sites: <strong>A</strong> (aminoacyl: incoming tRNA), <strong>P</strong> (peptidyl: growing chain), <strong>E</strong> (exit: empty tRNA leaves).</p>
       <p style="margin-left:1rem"><strong>Initiation:</strong> Small subunit binds mRNA at AUG; initiator tRNA enters P site; large subunit joins.<br>
       <strong>Elongation:</strong> New tRNA enters A site, peptide bond forms (catalyzed by ribosomal RNA), ribosome translocates one codon.<br>
       <strong>Termination:</strong> Stop codon enters A site, release factor binds, polypeptide is released.</p>
-      <div class="ex"><div class="tag">Example</div>mRNA: <span class="fi">5'-AUG-GCA-UUC-UAA-3'</span> → Met-Ala-Phe-STOP. The protein is three amino acids long.</div>
+      <div class="ex"><div class="tag">Example</div>mRNA: <span class="fi">5'-AUG-GCA-UUC-UAA-3'</span> <span aria-hidden="true">→</span> Met-Ala-Phe-STOP. The protein is three amino acids long.</div>
     </div>
   </div>
 
@@ -433,16 +464,16 @@
       <div class="card">
         <h3>lac Operon (Inducible)</h3>
         <p>Controls lactose digestion.</p>
-        <p><strong>No lactose:</strong> repressor binds operator → OFF.</p>
-        <p><strong>Lactose present:</strong> allolactose (inducer) removes repressor → ON.</p>
+        <p><strong>No lactose:</strong> repressor binds operator <span aria-hidden="true">→</span> OFF.</p>
+        <p><strong>Lactose present:</strong> allolactose (inducer) removes repressor <span aria-hidden="true">→</span> ON.</p>
         <p><strong>Maximum expression</strong> requires <em>both</em>: lactose present AND glucose absent. When glucose is low, cAMP rises, and the CAP-cAMP complex binds upstream to boost transcription.</p>
         <div class="warn"><div class="tag">Exam Favorite</div>Both conditions must be met: lactose present AND glucose absent. If either condition fails, expression is reduced or absent.</div>
       </div>
       <div class="card">
         <h3>trp Operon (Repressible)</h3>
         <p>Controls tryptophan synthesis.</p>
-        <p><strong>Trp absent:</strong> repressor is inactive → operon ON (cell makes its own trp).</p>
-        <p><strong>Trp present:</strong> tryptophan acts as a <strong>corepressor</strong>, binds and activates the repressor → binds operator → OFF.</p>
+        <p><strong>Trp absent:</strong> repressor is inactive <span aria-hidden="true">→</span> operon ON (cell makes its own trp).</p>
+        <p><strong>Trp present:</strong> tryptophan acts as a <strong>corepressor</strong>, binds and activates the repressor <span aria-hidden="true">→</span> binds operator <span aria-hidden="true">→</span> OFF.</p>
         <p style="font-size:0.88rem;color:var(--text-soft)">Logic: why waste energy making tryptophan if you already have it?</p>
       </div>
     </div>
@@ -479,14 +510,14 @@
     <div class="card">
       <h3>Frameshift Mutations</h3>
       <p>Insertions or deletions of nucleotides that are <strong>not multiples of 3</strong> shift the entire reading frame downstream. Almost always devastating to protein function.</p>
-      <div class="ex"><div class="tag">Example</div>Original: <span class="fi">AUG-GCA-UUC</span> → Met-Ala-Phe. Delete one "G": <span class="fi">AUG-CAU-UC...</span> The reading frame is scrambled from the deletion point onward.</div>
+      <div class="ex"><div class="tag">Example</div>Original: <span class="fi">AUG-GCA-UUC</span> <span aria-hidden="true">→</span> Met-Ala-Phe. Delete one "G": <span class="fi">AUG-CAU-UC...</span> The reading frame is scrambled from the deletion point onward.</div>
       <p style="font-size:0.88rem;color:var(--text-soft)">Insertions/deletions of exactly 3 (or multiples) add/remove amino acids but don't shift the frame.</p>
     </div>
 
     <div class="card">
       <h3>Mutagens</h3>
       <p><strong>Chemical:</strong> base analogs (5-bromouracil), alkylating agents, deaminating agents, intercalating agents (cause frameshifts).</p>
-      <p><strong>Physical:</strong> UV light → thymine dimers. X-rays → strand breaks.</p>
+      <p><strong>Physical:</strong> UV light <span aria-hidden="true">→</span> thymine dimers. X-rays <span aria-hidden="true">→</span> strand breaks.</p>
       <p><strong>Biological:</strong> transposons (jumping genes).</p>
     </div>
 
@@ -494,7 +525,7 @@
       <h3>DNA Repair Mechanisms</h3>
       <table class="tbl">
         <tr><th>Mechanism</th><th>What It Fixes</th><th>Notes</th></tr>
-        <tr><td>Proofreading</td><td>Misincorporated bases during replication</td><td>DNA Pol III's 3'→5' exonuclease</td></tr>
+        <tr><td>Proofreading</td><td>Misincorporated bases during replication</td><td>DNA Pol III's 3'<span aria-hidden="true">→</span>5' exonuclease</td></tr>
         <tr><td>Mismatch repair</td><td>Base mismatches after replication</td><td>Detects and excises the error</td></tr>
         <tr><td>Nucleotide excision repair (NER)</td><td>Bulky lesions (thymine dimers)</td><td>Defective in <strong>xeroderma pigmentosum</strong></td></tr>
         <tr><td>Base excision repair (BER)</td><td>Single damaged bases</td><td>Uses glycosylase to remove the base</td></tr>
@@ -591,7 +622,7 @@
       <div class="ex">
         <div class="tag">Worked Example</div>
         A recessive disorder affects 1 in 2,500 people. <br>
-        q² = 1/2,500 = 0.0004 → q = 0.02 → p = 0.98 → carrier frequency 2pq = 2(0.98)(0.02) = <strong>0.0392 ≈ 3.9%</strong>.
+        q² = 1/2,500 = 0.0004 <span aria-hidden="true">→</span> q = 0.02 <span aria-hidden="true">→</span> p = 0.98 <span aria-hidden="true">→</span> carrier frequency 2pq = 2(0.98)(0.02) = <strong>0.0392 ≈ 3.9%</strong>.
       </div>
     </div>
 
@@ -641,8 +672,8 @@
         <tr><td>Start codon</td><td><span class="fi">AUG</span> (methionine)</td></tr>
         <tr><td>Stop codons</td><td><span class="fi">UAA, UAG, UGA</span></td></tr>
         <tr><td>A-T / G-C hydrogen bonds</td><td><span class="fi">2 / 3</span></td></tr>
-        <tr><td>DNA synthesis direction</td><td><span class="fi">5' → 3'</span></td></tr>
-        <tr><td>RNA polymerase reads template</td><td><span class="fi">3' → 5'</span></td></tr>
+        <tr><td>DNA synthesis direction</td><td><span class="fi">5' <span aria-hidden="true">→</span> 3'</span></td></tr>
+        <tr><td>RNA polymerase reads template</td><td><span class="fi">3' <span aria-hidden="true">→</span> 5'</span></td></tr>
         <tr><td>Human chromosomes</td><td><span class="fi">46 (23 pairs)</span></td></tr>
         <tr><td>Human protein-coding genes</td><td><span class="fi">~20,000-25,000</span></td></tr>
         <tr><td>% human genome coding for protein</td><td><span class="fi">~1.5%</span></td></tr>
@@ -694,7 +725,7 @@ const QD=[
 {q:"Two genes have 15% recombination. Their map distance is:",o:["15 cM","7.5 cM","30 cM","1.5 cM"],a:0,e:"1% recombination = 1 cM. So 15% RF = 15 cM."},
 {q:"Which base-pairing has 3 hydrogen bonds?",o:["A-T","A-U","G-C","G-T"],a:2,e:"G-C pairs are held by 3 hydrogen bonds; A-T pairs by only 2. More G-C = higher melting temperature."},
 {q:"DNA replication is semiconservative, meaning:",o:["Only half the DNA is replicated","Each daughter has one old strand and one new strand","The leading strand is conserved","Only one origin fires per cycle"],a:1,e:"Semiconservative: each daughter double helix contains one parental strand and one newly synthesized strand (Meselson-Stahl)."},
-{q:"Which enzyme removes RNA primers and replaces them with DNA?",o:["DNA Pol III","Primase","DNA Pol I","Ligase"],a:2,e:"DNA Polymerase I removes RNA primers (5'→3' exonuclease) and fills the gaps with DNA. Ligase then seals the remaining nicks."},
+{q:"Which enzyme removes RNA primers and replaces them with DNA?",o:["DNA Pol III","Primase","DNA Pol I","Ligase"],a:2,e:"DNA Polymerase I removes RNA primers (5'<span aria-hidden="true">→</span>3' exonuclease) and fills the gaps with DNA. Ligase then seals the remaining nicks."},
 {q:"In eukaryotic mRNA processing, introns are removed by the:",o:["Ribosome","Spliceosome","Proteasome","DNA ligase"],a:1,e:"The spliceosome (snRNPs + proteins) catalyzes the removal of introns and joining of exons in the nucleus."},
 {q:"The genetic code is described as 'degenerate' because:",o:["It contains errors","Multiple codons can specify the same amino acid","It only works in simple organisms","Stop codons have no function"],a:1,e:"Degenerate (redundant) means most amino acids are encoded by more than one codon, typically varying at the third position."},
 {q:"Which is the start codon, and what amino acid does it code for?",o:["UAG; tryptophan","AUG; methionine","UGA; serine","GUG; valine"],a:1,e:"AUG codes for methionine and serves as the universal start codon, setting the reading frame."},
@@ -706,12 +737,12 @@ const QD=[
 {q:"In gel electrophoresis, DNA migrates toward the:",o:["Negative electrode (cathode)","Positive electrode (anode)","Neither; it stays in the wells","It depends on fragment size"],a:1,e:"DNA is negatively charged (phosphate groups) and moves toward the positive electrode. Smaller fragments travel farther."},
 {q:"How many copies of a target does PCR produce after 25 cycles?",o:["25","50","2²⁵ (~33.5 million)","25²"],a:2,e:"PCR doubles the target each cycle: 2^n copies after n cycles. 2^25 = 33,554,432."},
 {q:"CRISPR-Cas9 finds its genomic target using a:",o:["Restriction enzyme","DNA primer","Guide RNA","Transposon"],a:2,e:"A guide RNA (gRNA) complementary to the target sequence directs the Cas9 nuclease to make a double-strand break at that precise location."},
-{q:"If q² = 0.09 in a Hardy-Weinberg population, the carrier frequency (2pq) is:",o:["0.09","0.42","0.21","0.49"],a:1,e:"q² = 0.09 → q = 0.3 → p = 0.7 → 2pq = 2(0.7)(0.3) = 0.42."},
+{q:"If q² = 0.09 in a Hardy-Weinberg population, the carrier frequency (2pq) is:",o:["0.09","0.42","0.21","0.49"],a:1,e:"q² = 0.09 <span aria-hidden="true">→</span> q = 0.3 <span aria-hidden="true">→</span> p = 0.7 <span aria-hidden="true">→</span> 2pq = 2(0.7)(0.3) = 0.42."},
 {q:"Which evolutionary force is the only one that is adaptive?",o:["Mutation","Genetic drift","Gene flow","Natural selection"],a:3,e:"Natural selection is the only force that consistently produces adaptations by favoring alleles that increase fitness."}
 ];
 
 function buildQ(){const c=document.getElementById('quiz-box');c.innerHTML='';QD.forEach((q,i)=>{const d=document.createElement('div');d.className='qq';d.innerHTML=`<div class="qn">Question ${i+1}</div><p class="qt">${q.q}</p><ul class="qo">${q.o.map((o,j)=>`<li><label id="l${i}-${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label></li>`).join('')}</ul><div class="qfb" id="f${i}"></div>`;c.appendChild(d)})}
-function checkQ(){let s=0;QD.forEach((q,i)=>{const sel=document.querySelector(`input[name="q${i}"]:checked`);const fb=document.getElementById('f'+i);q.o.forEach((_,j)=>document.getElementById(`l${i}-${j}`).className='');if(sel){const v=+sel.value;if(v===q.a){s++;document.getElementById(`l${i}-${v}`).className='ok';fb.className='qfb show y';fb.textContent='✓ '+q.e}else{document.getElementById(`l${i}-${v}`).className='no';document.getElementById(`l${i}-${q.a}`).className='sr';fb.className='qfb show n';fb.textContent='✗ '+q.e}}else{document.getElementById(`l${i}-${q.a}`).className='sr';fb.className='qfb show n';fb.textContent='Not answered. '+q.e}});const sc=document.getElementById('qsc');const p=Math.round(s/QD.length*100);document.getElementById('sn').textContent=s+' / '+QD.length;document.getElementById('sm').textContent=p+'% — '+(p>=90?'Outstanding!':p>=75?'Great work!':p>=60?'Good effort. Review the sections you missed.':'Keep studying and try again!');sc.style.display='block';sc.scrollIntoView({behavior:'smooth',block:'center'})}
+function checkQ(){let s=0;QD.forEach((q,i)=>{const sel=document.querySelector(`input[name="q${i}"]:checked`);const fb=document.getElementById('f'+i);q.o.forEach((_,j)=>document.getElementById(`l${i}-${j}`).className='');if(sel){const v=+sel.value;if(v===q.a){s++;document.getElementById(`l${i}-${v}`).className='ok';fb.className='qfb show y';fb.textContent='<span aria-hidden="true">✓</span> '+q.e}else{document.getElementById(`l${i}-${v}`).className='no';document.getElementById(`l${i}-${q.a}`).className='sr';fb.className='qfb show n';fb.textContent='<span aria-hidden="true">✗</span> '+q.e}}else{document.getElementById(`l${i}-${q.a}`).className='sr';fb.className='qfb show n';fb.textContent='Not answered. '+q.e}});const sc=document.getElementById('qsc');const p=Math.round(s/QD.length*100);document.getElementById('sn').textContent=s+' / '+QD.length;document.getElementById('sm').textContent=p+'% — '+(p>=90?'Outstanding!':p>=75?'Great work!':p>=60?'Good effort. Review the sections you missed.':'Keep studying and try again!');sc.style.display='block';sc.scrollIntoView({behavior:'smooth',block:'center'})}
 function resetQ(){QD.forEach((q,i)=>{document.querySelectorAll(`input[name="q${i}"]`).forEach(r=>r.checked=false);q.o.forEach((_,j)=>document.getElementById(`l${i}-${j}`).className='');document.getElementById('f'+i).className='qfb'});document.getElementById('qsc').style.display='none';document.getElementById('quiz-box').scrollIntoView({behavior:'smooth'})}
 
 const FD=[
@@ -722,39 +753,39 @@ const FD=[
 {f:"What is the chi-square test for?",b:"Tests whether observed offspring data fit an expected genetic ratio. Compare χ² to critical value at p = 0.05.",c:"Mendelian"},
 {f:"Incomplete dominance vs. codominance?",b:"Incomplete: heterozygote is a blend (pink flowers). Codominance: both alleles fully expressed (AB blood has both antigens).",c:"Extensions"},
 {f:"What is epistasis?",b:"One gene masks/modifies another gene's expression. Produces modified 9:3:3:1 ratios (9:3:4, 9:7, 15:1, etc.).",c:"Extensions"},
-{f:"Pleiotropy vs. polygenic inheritance?",b:"Pleiotropy: one gene → many traits (sickle cell). Polygenic: many genes → one trait with continuous distribution (height).",c:"Extensions"},
+{f:"Pleiotropy vs. polygenic inheritance?",b:"Pleiotropy: one gene <span aria-hidden="true">→</span> many traits (sickle cell). Polygenic: many genes <span aria-hidden="true">→</span> one trait with continuous distribution (height).",c:"Extensions"},
 {f:"What are lethal alleles?",b:"Alleles that are lethal when homozygous, modifying expected ratios (e.g., 2:1 instead of 3:1). Example: yellow mice.",c:"Extensions"},
 {f:"Why are X-linked recessive traits more common in males?",b:"Males are hemizygous (one X). One recessive allele is expressed; no second X to mask it.",c:"Chromosomes"},
-{f:"What is X-inactivation?",b:"Random shutdown of one X per cell in female mammals → Barr body. Creates mosaic expression. Example: calico cats.",c:"Chromosomes"},
+{f:"What is X-inactivation?",b:"Random shutdown of one X per cell in female mammals <span aria-hidden="true">→</span> Barr body. Creates mosaic expression. Example: calico cats.",c:"Chromosomes"},
 {f:"What is 1 centiMorgan?",b:"1% recombination frequency = 1 map unit. Measures distance between linked genes.",c:"Linkage"},
 {f:"Maximum recombination frequency?",b:"50%. At this point genes behave as if unlinked.",c:"Linkage"},
 {f:"How does a three-point testcross work?",b:"Map three linked genes at once. The least frequent class = double crossover; compare to parentals to find the middle gene.",c:"Linkage"},
 {f:"Chargaff's base pairing rules?",b:"A=T (2 H-bonds), G≡C (3 H-bonds). In dsDNA: %A=%T, %G=%C, %purines=%pyrimidines.",c:"DNA"},
 {f:"What is semiconservative replication?",b:"Each daughter DNA has one parental strand + one new strand. Proven by Meselson-Stahl.",c:"DNA"},
-{f:"Leading strand vs. lagging strand?",b:"Leading: continuous synthesis toward the fork. Lagging: discontinuous Okazaki fragments away from the fork. Both built 5'→3'.",c:"DNA"},
+{f:"Leading strand vs. lagging strand?",b:"Leading: continuous synthesis toward the fork. Lagging: discontinuous Okazaki fragments away from the fork. Both built 5'<span aria-hidden="true">→</span>3'.",c:"DNA"},
 {f:"Name four key replication enzymes and their roles.",b:"Helicase (unwinds), Primase (RNA primer), DNA Pol III (synthesizes + proofreads), Ligase (seals Okazaki fragments).",c:"DNA"},
-{f:"State the Central Dogma.",b:"DNA → transcription → mRNA → translation → Protein.",c:"Gene Expression"},
+{f:"State the Central Dogma.",b:"DNA <span aria-hidden="true">→</span> transcription <span aria-hidden="true">→</span> mRNA <span aria-hidden="true">→</span> translation <span aria-hidden="true">→</span> Protein.",c:"Gene Expression"},
 {f:"Three eukaryotic mRNA modifications?",b:"5' cap (protection + ribosome binding), 3' poly-A tail (stability), splicing (introns removed, exons joined by spliceosome).",c:"Gene Expression"},
 {f:"What is alternative splicing?",b:"Different exon combinations from the same gene produce different mRNAs/proteins. Greatly increases protein diversity.",c:"Gene Expression"},
 {f:"How many codons? How many amino acids?",b:"64 codons, 20 amino acids (code is degenerate/redundant). Plus 3 stop codons.",c:"Genetic Code"},
 {f:"Start codon and stop codons?",b:"Start: AUG (methionine). Stop: UAA, UAG, UGA.",c:"Genetic Code"},
 {f:"Three ribosomal sites?",b:"A (aminoacyl: incoming tRNA), P (peptidyl: growing chain), E (exit: empty tRNA).",c:"Gene Expression"},
-{f:"How does the lac operon work?",b:"Inducible. Lactose removes repressor (ON). Max expression also needs glucose absent (high cAMP → CAP activation).",c:"Regulation"},
-{f:"How does the trp operon work?",b:"Repressible. Tryptophan = corepressor; activates repressor → binds operator → OFF. No trp = operon ON.",c:"Regulation"},
+{f:"How does the lac operon work?",b:"Inducible. Lactose removes repressor (ON). Max expression also needs glucose absent (high cAMP <span aria-hidden="true">→</span> CAP activation).",c:"Regulation"},
+{f:"How does the trp operon work?",b:"Repressible. Tryptophan = corepressor; activates repressor <span aria-hidden="true">→</span> binds operator <span aria-hidden="true">→</span> OFF. No trp = operon ON.",c:"Regulation"},
 {f:"Levels of eukaryotic gene regulation?",b:"Chromatin remodeling, transcriptional, post-transcriptional, translational, post-translational.",c:"Regulation"},
-{f:"Three types of point mutations?",b:"Silent (same aa), missense (different aa), nonsense (premature stop → truncated protein).",c:"Mutation"},
-{f:"What is a frameshift mutation?",b:"Insertion/deletion not a multiple of 3 → shifts reading frame → usually nonfunctional protein.",c:"Mutation"},
-{f:"What is NER and what disease results from its failure?",b:"Nucleotide excision repair removes bulky lesions like thymine dimers. Defective NER → xeroderma pigmentosum.",c:"Mutation"},
-{f:"What is nondisjunction?",b:"Failure of chromosomes to separate in meiosis → aneuploidy (trisomy or monosomy).",c:"Chromosomes"},
+{f:"Three types of point mutations?",b:"Silent (same aa), missense (different aa), nonsense (premature stop <span aria-hidden="true">→</span> truncated protein).",c:"Mutation"},
+{f:"What is a frameshift mutation?",b:"Insertion/deletion not a multiple of 3 <span aria-hidden="true">→</span> shifts reading frame <span aria-hidden="true">→</span> usually nonfunctional protein.",c:"Mutation"},
+{f:"What is NER and what disease results from its failure?",b:"Nucleotide excision repair removes bulky lesions like thymine dimers. Defective NER <span aria-hidden="true">→</span> xeroderma pigmentosum.",c:"Mutation"},
+{f:"What is nondisjunction?",b:"Failure of chromosomes to separate in meiosis <span aria-hidden="true">→</span> aneuploidy (trisomy or monosomy).",c:"Chromosomes"},
 {f:"Name three human aneuploidies.",b:"Down (trisomy 21), Turner (45,XO, only viable monosomy), Klinefelter (47,XXY).",c:"Chromosomes"},
 {f:"Four types of chromosomal structural changes?",b:"Deletion, duplication, inversion (paracentric/pericentric), translocation (reciprocal/Robertsonian).",c:"Chromosomes"},
-{f:"How does PCR work?",b:"Denature (95°C) → Anneal primers (55°C) → Extend with Taq polymerase (72°C). 2^n copies after n cycles.",c:"Biotech"},
-{f:"What does CRISPR-Cas9 do?",b:"Guide RNA directs Cas9 to a specific DNA sequence → double-strand break → gene knockout or insertion via cell repair.",c:"Biotech"},
+{f:"How does PCR work?",b:"Denature (95°C) <span aria-hidden="true">→</span> Anneal primers (55°C) <span aria-hidden="true">→</span> Extend with Taq polymerase (72°C). 2^n copies after n cycles.",c:"Biotech"},
+{f:"What does CRISPR-Cas9 do?",b:"Guide RNA directs Cas9 to a specific DNA sequence <span aria-hidden="true">→</span> double-strand break <span aria-hidden="true">→</span> gene knockout or insertion via cell repair.",c:"Biotech"},
 {f:"SNoW DRoP?",b:"Southern = DNA, Northern = RNA, Western = Protein.",c:"Biotech"},
 {f:"Hardy-Weinberg equations?",b:"p + q = 1. p² + 2pq + q² = 1. Start from q² (recessive phenotype frequency).",c:"Population"},
 {f:"Five conditions for Hardy-Weinberg equilibrium?",b:"No mutation, random mating, no selection, infinite population (no drift), no gene flow.",c:"Population"},
 {f:"What is genetic drift?",b:"Random allele frequency changes, strongest in small populations. Includes bottleneck and founder effects.",c:"Population"},
-{f:"What is heterozygote advantage?",b:"Heterozygotes have higher fitness than either homozygote → maintains both alleles (balancing selection). Classic: sickle cell vs. malaria.",c:"Population"},
+{f:"What is heterozygote advantage?",b:"Heterozygotes have higher fitness than either homozygote <span aria-hidden="true">→</span> maintains both alleles (balancing selection). Classic: sickle cell vs. malaria.",c:"Population"},
 {f:"Three types of natural selection?",b:"Directional (favors one extreme), stabilizing (favors middle), disruptive (favors both extremes).",c:"Population"},
 ];
 
