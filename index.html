@@ -1,4 +1,84 @@
 <!DOCTYPE html>
+<!--
+=============================================================
+  FILE: Genetics Fundamentals — Intermediate Study Guide
+  SERIES: Genetics Part 2 (of 2 in the Genetics series)
+  LEVEL: Intermediate (companion to Genetics Advanced)
+=============================================================
+
+  WHAT THIS FILE IS:
+  A single-file, self-contained HTML study reference page for
+  an intermediate genetics course. No external dependencies
+  beyond Google Fonts. Designed for use as a browser-based
+  study tool with interactive practice sections.
+
+  CONTENT COVERAGE (11 content sections):
+  01 — Mendelian Genetics: segregation, independent assortment,
+       Punnett squares, chi-square test
+  02 — Extensions of Mendelism: incomplete dominance,
+       codominance, ABO blood types, epistasis, pleiotropy
+  03 — Chromosomes & Linkage: sex determination, X-inactivation,
+       X-linked inheritance, recombination frequency, map units
+  04 — DNA Structure & Replication: double helix, base-pairing,
+       replication enzymes, prokaryote vs. eukaryote comparison
+  05 — Transcription & Translation: central dogma, mRNA processing,
+       genetic code, ribosomal A/P/E sites
+  06 — Gene Regulation: lac operon, trp operon, eukaryotic levels
+  07 — Mutation & DNA Repair: point mutations, frameshifts,
+       mutagens, NER/BER/mismatch repair
+  08 — Chromosome Variation: aneuploidy, polyploidy, structural
+       rearrangements (deletion, duplication, inversion, translocation)
+  09 — Biotechnology Toolkit: restriction enzymes, PCR, gel
+       electrophoresis, CRISPR-Cas9, Sanger sequencing
+  10 — Population Genetics: Hardy-Weinberg, forces of evolution,
+       types of selection, drift, inbreeding
+  11 — Key Numbers & Formulas: quick-reference table
+
+  INTERACTIVE FEATURES:
+  • 25-question multiple-choice quiz with per-question feedback
+    and a final score display
+  • 41 flashcards with 3D flip animation, filterable by topic
+    category (All / Mendelian / Extensions / Chromosomes /
+    Linkage / DNA / Gene Expression / Genetic Code / Regulation /
+    Mutation / Biotech / Population)
+  • Collapsible disclaimer banner at page top
+
+  DESIGN:
+  • Light warm-parchment theme: --bg #f0f0e8, --card #fafaf6
+  • Accent palette: teal (#1a6b5a), rust (#a8522b), gold (#785d0a),
+    slate (#3c5068)
+  • Fonts: Literata (serif headings), Outfit (body), JetBrains Mono
+    (code/labels) — all via Google Fonts
+  • Responsive grid layout; mobile breakpoint at 680px
+
+  ACCESSIBILITY (WCAG 2.1 AA):
+  • Skip-to-main-content link
+  • Visible :focus-visible outlines (3px #005fcc)
+  • All color pairs meet 4.5:1 contrast ratio minimum
+  • prefers-reduced-motion media query disables animations
+  • Semantic <header> and <footer> landmarks
+  • Decorative number spans have aria-hidden="true"
+  • Flashcards are keyboard-accessible (role=button, tabindex,
+    Enter/Space key handler, dynamic aria-label on flip)
+  • All <button> elements have explicit type="button"
+  • JS-embedded aria-hidden uses safe quoting (no collisions)
+
+  JAVASCRIPT STRUCTURE:
+  • QD[] — quiz question data array (25 questions)
+  • buildQ() — renders quiz questions to #quiz-box
+  • checkQ() — grades answers, shows per-question feedback
+  • resetQ() — clears all answers and feedback
+  • FD[] — flashcard data array (41 cards)
+  • gc() — returns list of unique flashcard categories
+  • bf() — builds filter button row
+  • ff(c) — filters flashcards by category
+  • bfc() — renders flashcard grid
+  • flipFC(el) — handles card flip and updates aria-label
+  • toggleDisclaimer() — open/close disclaimer banner
+
+  LAST MODIFIED: Applied WCAG 2.1 AA accessibility fixes
+=============================================================
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -17,7 +97,7 @@
       --teal-dark: #0f4d3f;
       --rust: #a8522b;
       --rust-light: #fdf0e8;
-      --gold: #9e7c1a;
+      --gold: #785d0a;
       --gold-light: #faf5e2;
       --slate: #3c5068;
       --slate-light: #e8edf3;
@@ -147,36 +227,74 @@
   top: 0;
 }
 
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Disclaimer banner ─── */
+.disclaimer-banner{background:#f5f5ef;border-bottom:1px solid var(--border)}
+.disclaimer-toggle{display:flex;align-items:center;justify-content:center;gap:0.6rem;padding:0.45rem 2rem;width:100%;border:none;background:transparent;cursor:pointer;font-size:0.72rem;color:var(--text-soft);font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase;transition:background 0.15s}
+.disclaimer-toggle:hover{background:rgba(0,0,0,0.03)}
+.disc-arrow{transition:transform 0.3s;font-size:0.65rem}
+.disc-arrow.open{transform:rotate(180deg)}
+.disclaimer-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.4s ease;padding:0 2rem}
+.disclaimer-body.open{max-height:400px;padding:0 2rem 1.1rem}
+.disclaimer-body-inner{max-width:860px;margin:0 auto;font-size:0.8rem;line-height:1.7;color:var(--text-soft)}
+.disclaimer-body-inner p{margin-bottom:0.45rem}
+.disclaimer-body-inner p:last-child{margin-bottom:0}
+
 </style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
+<!-- DISCLAIMER BANNER -->
+<div class="disclaimer-banner" role="region" aria-label="Important disclaimer">
+  <button type="button" class="disclaimer-toggle" onclick="toggleDisclaimer()" aria-expanded="false" aria-controls="disc-body">
+    <span aria-hidden="true">⚠</span>
+    <span>Important Disclaimer</span>
+    <span class="disc-arrow" id="disc-arrow" aria-hidden="true">▼</span>
+  </button>
+  <div class="disclaimer-body" id="disc-body">
+    <div class="disclaimer-body-inner">
+      <p>These study resources are provided free of charge for educational purposes only. They are supplemental study aids and should not substitute your course textbooks, lectures, or instructor guidance.</p>
+      <p>While every effort has been made to ensure accuracy, this content may contain errors or outdated information. Science is constantly evolving — always verify facts and terminology against your official course materials.</p>
+      <p>No guarantees are made regarding completeness, accuracy, or reliability. These materials are not affiliated with any university, testing organization, or textbook publisher.</p>
+    </div>
+  </div>
+</div>
 
-<div class="hero">
+
+<header class="hero" role="banner">
   <div class="level-badge">Intermediate Level</div>
   <h1>Genetics Fundamentals</h1>
   <p class="sub">Core principles explained clearly, with enough depth to prepare you for exams. Plain language first, then the details.</p>
-</div>
+</header>
 
 <div class="container" id="main-content" role="main">
 
   <div class="toc">
     <h2>Contents</h2>
     <div class="toc-grid">
-      <a href="#s1"><span class="n">01</span>Mendelian Genetics</a>
-      <a href="#s2"><span class="n">02</span>Extensions of Mendelism</a>
-      <a href="#s3"><span class="n">03</span>Chromosomes &amp; Linkage</a>
-      <a href="#s4"><span class="n">04</span>DNA Structure &amp; Replication</a>
-      <a href="#s5"><span class="n">05</span>Transcription &amp; Translation</a>
-      <a href="#s6"><span class="n">06</span>Gene Regulation</a>
-      <a href="#s7"><span class="n">07</span>Mutation &amp; DNA Repair</a>
-      <a href="#s8"><span class="n">08</span>Chromosome Variation</a>
-      <a href="#s9"><span class="n">09</span>Biotechnology Toolkit</a>
-      <a href="#s10"><span class="n">10</span>Population Genetics</a>
-      <a href="#s11"><span class="n">11</span>Key Numbers</a>
-      <a href="#quiz"><span class="n">12</span>Self-Test Quiz</a>
-      <a href="#fc"><span class="n">13</span>Flashcards</a>
+      <a href="#s1"><span class="n" aria-hidden="true">01</span>Mendelian Genetics</a>
+      <a href="#s2"><span class="n" aria-hidden="true">02</span>Extensions of Mendelism</a>
+      <a href="#s3"><span class="n" aria-hidden="true">03</span>Chromosomes &amp; Linkage</a>
+      <a href="#s4"><span class="n" aria-hidden="true">04</span>DNA Structure &amp; Replication</a>
+      <a href="#s5"><span class="n" aria-hidden="true">05</span>Transcription &amp; Translation</a>
+      <a href="#s6"><span class="n" aria-hidden="true">06</span>Gene Regulation</a>
+      <a href="#s7"><span class="n" aria-hidden="true">07</span>Mutation &amp; DNA Repair</a>
+      <a href="#s8"><span class="n" aria-hidden="true">08</span>Chromosome Variation</a>
+      <a href="#s9"><span class="n" aria-hidden="true">09</span>Biotechnology Toolkit</a>
+      <a href="#s10"><span class="n" aria-hidden="true">10</span>Population Genetics</a>
+      <a href="#s11"><span class="n" aria-hidden="true">11</span>Key Numbers</a>
+      <a href="#quiz"><span class="n" aria-hidden="true">12</span>Self-Test Quiz</a>
+      <a href="#fc"><span class="n" aria-hidden="true">13</span>Flashcards</a>
     </div>
   </div>
 
@@ -694,8 +812,8 @@
     <p class="ssub">25 questions covering all sections. Pick the best answer, then check your score.</p>
     <div id="quiz-box"></div>
     <div class="qc">
-      <button class="btn bp" onclick="checkQ()">Check My Answers</button>
-      <button class="btn bs" onclick="resetQ()">Reset</button>
+      <button type="button" class="btn bp" onclick="checkQ()">Check My Answers</button>
+      <button type="button" class="btn bs" onclick="resetQ()">Reset</button>
     </div>
     <div class="qsc" id="qsc"><div class="big" id="sn"></div><div class="sm" id="sm"></div></div>
   </div>
@@ -709,7 +827,7 @@
     <div class="fc-grid" id="fcc"></div>
   </div>
 
-  <div class="footer">Genetics Fundamentals &mdash; Intermediate Study Guide</div>
+  <footer class="footer" role="contentinfo">Genetics Fundamentals &mdash; Intermediate Study Guide</footer>
 </div>
 
 <script>
@@ -725,7 +843,7 @@ const QD=[
 {q:"Two genes have 15% recombination. Their map distance is:",o:["15 cM","7.5 cM","30 cM","1.5 cM"],a:0,e:"1% recombination = 1 cM. So 15% RF = 15 cM."},
 {q:"Which base-pairing has 3 hydrogen bonds?",o:["A-T","A-U","G-C","G-T"],a:2,e:"G-C pairs are held by 3 hydrogen bonds; A-T pairs by only 2. More G-C = higher melting temperature."},
 {q:"DNA replication is semiconservative, meaning:",o:["Only half the DNA is replicated","Each daughter has one old strand and one new strand","The leading strand is conserved","Only one origin fires per cycle"],a:1,e:"Semiconservative: each daughter double helix contains one parental strand and one newly synthesized strand (Meselson-Stahl)."},
-{q:"Which enzyme removes RNA primers and replaces them with DNA?",o:["DNA Pol III","Primase","DNA Pol I","Ligase"],a:2,e:"DNA Polymerase I removes RNA primers (5'<span aria-hidden="true">→</span>3' exonuclease) and fills the gaps with DNA. Ligase then seals the remaining nicks."},
+{q:"Which enzyme removes RNA primers and replaces them with DNA?",o:["DNA Pol III","Primase","DNA Pol I","Ligase"],a:2,e:"DNA Polymerase I removes RNA primers (5'<span aria-hidden='true'>→</span>3' exonuclease) and fills the gaps with DNA. Ligase then seals the remaining nicks."},
 {q:"In eukaryotic mRNA processing, introns are removed by the:",o:["Ribosome","Spliceosome","Proteasome","DNA ligase"],a:1,e:"The spliceosome (snRNPs + proteins) catalyzes the removal of introns and joining of exons in the nucleus."},
 {q:"The genetic code is described as 'degenerate' because:",o:["It contains errors","Multiple codons can specify the same amino acid","It only works in simple organisms","Stop codons have no function"],a:1,e:"Degenerate (redundant) means most amino acids are encoded by more than one codon, typically varying at the third position."},
 {q:"Which is the start codon, and what amino acid does it code for?",o:["UAG; tryptophan","AUG; methionine","UGA; serine","GUG; valine"],a:1,e:"AUG codes for methionine and serves as the universal start codon, setting the reading frame."},
@@ -737,7 +855,7 @@ const QD=[
 {q:"In gel electrophoresis, DNA migrates toward the:",o:["Negative electrode (cathode)","Positive electrode (anode)","Neither; it stays in the wells","It depends on fragment size"],a:1,e:"DNA is negatively charged (phosphate groups) and moves toward the positive electrode. Smaller fragments travel farther."},
 {q:"How many copies of a target does PCR produce after 25 cycles?",o:["25","50","2²⁵ (~33.5 million)","25²"],a:2,e:"PCR doubles the target each cycle: 2^n copies after n cycles. 2^25 = 33,554,432."},
 {q:"CRISPR-Cas9 finds its genomic target using a:",o:["Restriction enzyme","DNA primer","Guide RNA","Transposon"],a:2,e:"A guide RNA (gRNA) complementary to the target sequence directs the Cas9 nuclease to make a double-strand break at that precise location."},
-{q:"If q² = 0.09 in a Hardy-Weinberg population, the carrier frequency (2pq) is:",o:["0.09","0.42","0.21","0.49"],a:1,e:"q² = 0.09 <span aria-hidden="true">→</span> q = 0.3 <span aria-hidden="true">→</span> p = 0.7 <span aria-hidden="true">→</span> 2pq = 2(0.7)(0.3) = 0.42."},
+{q:"If q² = 0.09 in a Hardy-Weinberg population, the carrier frequency (2pq) is:",o:["0.09","0.42","0.21","0.49"],a:1,e:"q² = 0.09 <span aria-hidden='true'>→</span> q = 0.3 <span aria-hidden='true'>→</span> p = 0.7 <span aria-hidden='true'>→</span> 2pq = 2(0.7)(0.3) = 0.42."},
 {q:"Which evolutionary force is the only one that is adaptive?",o:["Mutation","Genetic drift","Gene flow","Natural selection"],a:3,e:"Natural selection is the only force that consistently produces adaptations by favoring alleles that increase fitness."}
 ];
 
@@ -753,49 +871,60 @@ const FD=[
 {f:"What is the chi-square test for?",b:"Tests whether observed offspring data fit an expected genetic ratio. Compare χ² to critical value at p = 0.05.",c:"Mendelian"},
 {f:"Incomplete dominance vs. codominance?",b:"Incomplete: heterozygote is a blend (pink flowers). Codominance: both alleles fully expressed (AB blood has both antigens).",c:"Extensions"},
 {f:"What is epistasis?",b:"One gene masks/modifies another gene's expression. Produces modified 9:3:3:1 ratios (9:3:4, 9:7, 15:1, etc.).",c:"Extensions"},
-{f:"Pleiotropy vs. polygenic inheritance?",b:"Pleiotropy: one gene <span aria-hidden="true">→</span> many traits (sickle cell). Polygenic: many genes <span aria-hidden="true">→</span> one trait with continuous distribution (height).",c:"Extensions"},
+{f:"Pleiotropy vs. polygenic inheritance?",b:"Pleiotropy: one gene <span aria-hidden='true'>→</span> many traits (sickle cell). Polygenic: many genes <span aria-hidden='true'>→</span> one trait with continuous distribution (height).",c:"Extensions"},
 {f:"What are lethal alleles?",b:"Alleles that are lethal when homozygous, modifying expected ratios (e.g., 2:1 instead of 3:1). Example: yellow mice.",c:"Extensions"},
 {f:"Why are X-linked recessive traits more common in males?",b:"Males are hemizygous (one X). One recessive allele is expressed; no second X to mask it.",c:"Chromosomes"},
-{f:"What is X-inactivation?",b:"Random shutdown of one X per cell in female mammals <span aria-hidden="true">→</span> Barr body. Creates mosaic expression. Example: calico cats.",c:"Chromosomes"},
+{f:"What is X-inactivation?",b:"Random shutdown of one X per cell in female mammals <span aria-hidden='true'>→</span> Barr body. Creates mosaic expression. Example: calico cats.",c:"Chromosomes"},
 {f:"What is 1 centiMorgan?",b:"1% recombination frequency = 1 map unit. Measures distance between linked genes.",c:"Linkage"},
 {f:"Maximum recombination frequency?",b:"50%. At this point genes behave as if unlinked.",c:"Linkage"},
 {f:"How does a three-point testcross work?",b:"Map three linked genes at once. The least frequent class = double crossover; compare to parentals to find the middle gene.",c:"Linkage"},
 {f:"Chargaff's base pairing rules?",b:"A=T (2 H-bonds), G≡C (3 H-bonds). In dsDNA: %A=%T, %G=%C, %purines=%pyrimidines.",c:"DNA"},
 {f:"What is semiconservative replication?",b:"Each daughter DNA has one parental strand + one new strand. Proven by Meselson-Stahl.",c:"DNA"},
-{f:"Leading strand vs. lagging strand?",b:"Leading: continuous synthesis toward the fork. Lagging: discontinuous Okazaki fragments away from the fork. Both built 5'<span aria-hidden="true">→</span>3'.",c:"DNA"},
+{f:"Leading strand vs. lagging strand?",b:"Leading: continuous synthesis toward the fork. Lagging: discontinuous Okazaki fragments away from the fork. Both built 5'<span aria-hidden='true'>→</span>3'.",c:"DNA"},
 {f:"Name four key replication enzymes and their roles.",b:"Helicase (unwinds), Primase (RNA primer), DNA Pol III (synthesizes + proofreads), Ligase (seals Okazaki fragments).",c:"DNA"},
-{f:"State the Central Dogma.",b:"DNA <span aria-hidden="true">→</span> transcription <span aria-hidden="true">→</span> mRNA <span aria-hidden="true">→</span> translation <span aria-hidden="true">→</span> Protein.",c:"Gene Expression"},
+{f:"State the Central Dogma.",b:"DNA <span aria-hidden='true'>→</span> transcription <span aria-hidden='true'>→</span> mRNA <span aria-hidden='true'>→</span> translation <span aria-hidden='true'>→</span> Protein.",c:"Gene Expression"},
 {f:"Three eukaryotic mRNA modifications?",b:"5' cap (protection + ribosome binding), 3' poly-A tail (stability), splicing (introns removed, exons joined by spliceosome).",c:"Gene Expression"},
 {f:"What is alternative splicing?",b:"Different exon combinations from the same gene produce different mRNAs/proteins. Greatly increases protein diversity.",c:"Gene Expression"},
 {f:"How many codons? How many amino acids?",b:"64 codons, 20 amino acids (code is degenerate/redundant). Plus 3 stop codons.",c:"Genetic Code"},
 {f:"Start codon and stop codons?",b:"Start: AUG (methionine). Stop: UAA, UAG, UGA.",c:"Genetic Code"},
 {f:"Three ribosomal sites?",b:"A (aminoacyl: incoming tRNA), P (peptidyl: growing chain), E (exit: empty tRNA).",c:"Gene Expression"},
-{f:"How does the lac operon work?",b:"Inducible. Lactose removes repressor (ON). Max expression also needs glucose absent (high cAMP <span aria-hidden="true">→</span> CAP activation).",c:"Regulation"},
-{f:"How does the trp operon work?",b:"Repressible. Tryptophan = corepressor; activates repressor <span aria-hidden="true">→</span> binds operator <span aria-hidden="true">→</span> OFF. No trp = operon ON.",c:"Regulation"},
+{f:"How does the lac operon work?",b:"Inducible. Lactose removes repressor (ON). Max expression also needs glucose absent (high cAMP <span aria-hidden='true'>→</span> CAP activation).",c:"Regulation"},
+{f:"How does the trp operon work?",b:"Repressible. Tryptophan = corepressor; activates repressor <span aria-hidden='true'>→</span> binds operator <span aria-hidden='true'>→</span> OFF. No trp = operon ON.",c:"Regulation"},
 {f:"Levels of eukaryotic gene regulation?",b:"Chromatin remodeling, transcriptional, post-transcriptional, translational, post-translational.",c:"Regulation"},
-{f:"Three types of point mutations?",b:"Silent (same aa), missense (different aa), nonsense (premature stop <span aria-hidden="true">→</span> truncated protein).",c:"Mutation"},
-{f:"What is a frameshift mutation?",b:"Insertion/deletion not a multiple of 3 <span aria-hidden="true">→</span> shifts reading frame <span aria-hidden="true">→</span> usually nonfunctional protein.",c:"Mutation"},
-{f:"What is NER and what disease results from its failure?",b:"Nucleotide excision repair removes bulky lesions like thymine dimers. Defective NER <span aria-hidden="true">→</span> xeroderma pigmentosum.",c:"Mutation"},
-{f:"What is nondisjunction?",b:"Failure of chromosomes to separate in meiosis <span aria-hidden="true">→</span> aneuploidy (trisomy or monosomy).",c:"Chromosomes"},
+{f:"Three types of point mutations?",b:"Silent (same aa), missense (different aa), nonsense (premature stop <span aria-hidden='true'>→</span> truncated protein).",c:"Mutation"},
+{f:"What is a frameshift mutation?",b:"Insertion/deletion not a multiple of 3 <span aria-hidden='true'>→</span> shifts reading frame <span aria-hidden='true'>→</span> usually nonfunctional protein.",c:"Mutation"},
+{f:"What is NER and what disease results from its failure?",b:"Nucleotide excision repair removes bulky lesions like thymine dimers. Defective NER <span aria-hidden='true'>→</span> xeroderma pigmentosum.",c:"Mutation"},
+{f:"What is nondisjunction?",b:"Failure of chromosomes to separate in meiosis <span aria-hidden='true'>→</span> aneuploidy (trisomy or monosomy).",c:"Chromosomes"},
 {f:"Name three human aneuploidies.",b:"Down (trisomy 21), Turner (45,XO, only viable monosomy), Klinefelter (47,XXY).",c:"Chromosomes"},
 {f:"Four types of chromosomal structural changes?",b:"Deletion, duplication, inversion (paracentric/pericentric), translocation (reciprocal/Robertsonian).",c:"Chromosomes"},
-{f:"How does PCR work?",b:"Denature (95°C) <span aria-hidden="true">→</span> Anneal primers (55°C) <span aria-hidden="true">→</span> Extend with Taq polymerase (72°C). 2^n copies after n cycles.",c:"Biotech"},
-{f:"What does CRISPR-Cas9 do?",b:"Guide RNA directs Cas9 to a specific DNA sequence <span aria-hidden="true">→</span> double-strand break <span aria-hidden="true">→</span> gene knockout or insertion via cell repair.",c:"Biotech"},
+{f:"How does PCR work?",b:"Denature (95°C) <span aria-hidden='true'>→</span> Anneal primers (55°C) <span aria-hidden='true'>→</span> Extend with Taq polymerase (72°C). 2^n copies after n cycles.",c:"Biotech"},
+{f:"What does CRISPR-Cas9 do?",b:"Guide RNA directs Cas9 to a specific DNA sequence <span aria-hidden='true'>→</span> double-strand break <span aria-hidden='true'>→</span> gene knockout or insertion via cell repair.",c:"Biotech"},
 {f:"SNoW DRoP?",b:"Southern = DNA, Northern = RNA, Western = Protein.",c:"Biotech"},
 {f:"Hardy-Weinberg equations?",b:"p + q = 1. p² + 2pq + q² = 1. Start from q² (recessive phenotype frequency).",c:"Population"},
 {f:"Five conditions for Hardy-Weinberg equilibrium?",b:"No mutation, random mating, no selection, infinite population (no drift), no gene flow.",c:"Population"},
 {f:"What is genetic drift?",b:"Random allele frequency changes, strongest in small populations. Includes bottleneck and founder effects.",c:"Population"},
-{f:"What is heterozygote advantage?",b:"Heterozygotes have higher fitness than either homozygote <span aria-hidden="true">→</span> maintains both alleles (balancing selection). Classic: sickle cell vs. malaria.",c:"Population"},
+{f:"What is heterozygote advantage?",b:"Heterozygotes have higher fitness than either homozygote <span aria-hidden='true'>→</span> maintains both alleles (balancing selection). Classic: sickle cell vs. malaria.",c:"Population"},
 {f:"Three types of natural selection?",b:"Directional (favors one extreme), stabilizing (favors middle), disruptive (favors both extremes).",c:"Population"},
 ];
 
 let ac='All';
+function flipFC(el){el.classList.toggle('fl');el.setAttribute('aria-label',el.classList.contains('fl')?'Answer revealed — press Space or Enter to flip back':el.querySelector('.q').textContent.trim()+' — press Space or Enter to flip');}
 function gc(){return['All',...new Set(FD.map(f=>f.c))]}
-function bf(){document.getElementById('fcf').innerHTML=gc().map(c=>`<button class="fcb ${c==='All'?'active':''}" onclick="ff('${c}')">${c}</button>`).join('')}
+function bf(){document.getElementById('fcf').innerHTML=gc().map(c=>`<button type="button" class="fcb ${c==='All'?'active':''}" onclick="ff('${c}')">${c}</button>`).join('')}
 function ff(c){ac=c;document.querySelectorAll('.fcb').forEach(b=>b.classList.toggle('active',b.textContent===c));bfc()}
-function bfc(){const a=ac==='All'?FD:FD.filter(f=>f.c===ac);document.getElementById('fcc').innerHTML=a.map(f=>`<div class="fc" onclick="this.classList.toggle('fl')"><div class="fci"><div class="fcfr"><div class="t">${f.c}</div><div class="q">${f.f}</div><div class="h">click to flip</div></div><div class="fcbk"><div class="t">Answer</div><div class="a">${f.b}</div></div></div></div>`).join('')}
+function bfc(){const a=ac==='All'?FD:FD.filter(f=>f.c===ac);document.getElementById('fcc').innerHTML=a.map(f=>`<div class="fc" role="button" tabindex="0" aria-label="${f.f} — press Space or Enter to flip" onclick="flipFC(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFC(this);}"><div class="fci"><div class="fcfr"><div class="t" aria-hidden="true">${f.c}</div><div class="q">${f.f}</div><div class="h" aria-hidden="true">click to flip</div></div><div class="fcbk"><div class="t" aria-hidden="true">Answer</div><div class="a">${f.b}</div></div></div></div>`).join('')}
 
 document.addEventListener('DOMContentLoaded',()=>{buildQ();bf();bfc()});
+
+function toggleDisclaimer(){
+  const body=document.getElementById('disc-body');
+  const arrow=document.getElementById('disc-arrow');
+  const btn=document.querySelector('.disclaimer-toggle');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+  btn.setAttribute('aria-expanded',body.classList.contains('open')?'true':'false');
+}
+
 </script>
 </body>
 </html>
